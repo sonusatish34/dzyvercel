@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Dozzy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Dozzy" name="description" />
+    <meta content="Dozzy" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="images/fav.png">
+
+    <!-- Bootstrap Css -->
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="icon-style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+</head>
+
+
+<body data-sidebar="dark">
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" height="17">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" style="width: 100%;">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button"
+                        class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                        <i class="mdi mdi-menu" style="color: #556ee6;"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="images/users/user-4.jpg" alt="Header">
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <!-- <a class="dropdown-item" href="#"><i
+                                    class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i>
+                                Profile</a> -->
+                            <a class="dropdown-item text-danger" onClick="javascript: do_logout();"
+                                style="cursor: pointer;"><i
+                                    class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i>
+                                Logout</a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu"></div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <form class="app-search  d-lg-block" style="margin:14px 0px;">
+                                <div class="position-relative">
+                                    <input type="text" class="form-control"
+                                        placeholder="Search By Mobile Number / Booking Id" style="color:#fff;">
+                                    <span class="fa fa-search"></span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- start page title -->
+                    <div class="row">
+
+                        <div class="col-xl-8 col-lg-8  col-sm-8 col-8">
+                            <div class=" br10">
+                                <h4 class="heading-part">Employees List </h4>
+                            </div>
+
+                        </div>
+                        <div class="col-xl-2 col-lg-2  col-sm-2 col-2">
+                            <div style="width: 50%; float: left;">
+                                <!-- <select class=" form-control " name="selected_cities" id="selected_cities"
+                                    placeholder="Select City">
+                                </select> -->
+                                <!-- <i class="ion ion-ios-arrow-down login-icon-2"></i> -->
+                            </div>
+                            <div>
+                                <a class=" btn btn-info d-grid bt-color" href="#" data-bs-toggle="modal"
+                                    data-bs-target=".bs-example-modal-center3" role="button">Add New Employee</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- end page title -->
+
+
+
+
+                <div class=" row">
+                    <div class="col-xl-12">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-xl-9 col-lg-9  col-sm-9 col-12">
+                                    <!-- Nav Pro-invest -->
+                                    <ul class="nav nav-Pro-invest nav-Pro-invest-custom" role="tablist"
+                                        id="employee_roles">
+
+                                    </ul>
+
+                                </div>
+                                <div class="col-xl-3 col-lg-3  col-sm-3 col-12">
+                                    <!-- <p class="Total-Offline"> Total Offline Farmhouses : 321 </p> -->
+                                </div>
+                            </div>
+
+
+
+                            <!-- Tab panes -->
+                            <div class="tab-content">
+                                <div class="tab-pane p-323 active" id="home1" role="tabpanel">
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse">
+                                            <ul class="reject-formhouse-list" id="selected_cities">
+                                                <li><a href="">Hyderbad</a></li>
+                                                <li><a href="">Bengaluru</a></li>
+                                                <li><a href="">Goa</a></li>
+                                                <li><a href="">Vijawada</a></li>
+                                                <li><a href="">Rajahmundry</a></li>
+                                                <li><a href="">Chennai</a></li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class=" col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>R. Rama Krishna</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Approval Team</p>
+                                                        <p class="onlinecolor"><strong>Online</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>D. Venkatsha</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Relationship Manager</p>
+                                                        <p class="online-colorred">Last Seen 8am, 20may
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>M. Srinivasa</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Approval Team</p>
+                                                        <p class="onlinecolor"><strong>Online</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>V . Lakshmi</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Relationship Manager</p>
+                                                        <p class="onlinecolor"><strong>Online</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>D. Venkatsha</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Relationship Manager</p>
+                                                        <p class="online-colorred">Last Seen 8am, 20may
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="tab-pane p-323  show" id="profile1" role="tabpanel">
+
+                                    <div class="col-lg-12">
+                                        <div class="reject-formhouse">
+                                            <ul class="reject-formhouse-list">
+                                                <li><a href="">Hyderbad</a></li>
+                                                <li><a href="">Bengaluru</a></li>
+                                                <li><a href="">Goa</a></li>
+                                                <li><a href="">Vijawada</a></li>
+                                                <li><a href="">Rajahmundry</a></li>
+                                                <li><a href="">Chennai</a></li>
+                                                <li><a href="">Guntur</a></li>
+
+                                            </ul>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>R. Rama Krishna</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Approval Team</p>
+                                                        <p class="onlinecolor"><strong>Online</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>D. Venkatsha</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Relationship Manager</p>
+                                                        <p class="online-colorred">Last Seen 8am, 20may
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>M. Srinivasa</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Approval Team</p>
+                                                        <p class="onlinecolor"><strong>Online</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>V . Lakshmi</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Relationship Manager</p>
+                                                        <p class="onlinecolor"><strong>Online</strong>
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-12">
+                                        <div class="reject-formhouse-1">
+                                            <div class="reject-space">
+                                                <div class="row">
+                                                    <div class="col-xl-11 col-lg-11 col-9 ">
+                                                        <h5><strong>D. Venkatsha</strong></h5>
+                                                        <p>98765412398</p>
+                                                        <p>Relationship Manager</p>
+                                                        <p class="online-colorred">Last Seen 8am, 20may
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-xl-1 col-lg-1 col-3">
+                                                        <div class="btn-group" role="group" aria-label="Basic example">
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center4">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-edit onlinecolor padd25"></i></span>
+                                                                </div>
+                                                            </a>
+                                                            <a href="" data-bs-toggle="modal"
+                                                                data-bs-target=".bs-example-modal-center5">
+                                                                <div class="reject-list2">
+                                                                    <span><i
+                                                                            class="fas fa-trash-alt cancel-colorred padd25"></i></span>
+                                                                </div>
+                                                            </a>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div> <!-- container-fluid -->
+        </div>
+        <!-- End Page-content -->
+
+        <footer class="footer">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12">
+                        Copyright © 2025 Dozzy Services Private Limited | All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+    <!--Morris Chart-->
+    <script src="libs/morris.js/morris.min.js"></script>
+    <script src="libs/raphael/raphael.min.js"></script>
+
+    <script src="js/pages/dashboard.init.js"></script>
+
+    <script src="js/app.js"></script>
+
+    <script>document.write('<script src="js/admin_js/config.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/admin_js/common.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/admin_js/farm_houses.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>
+        setTimeout(function () {
+            showCompanyLogo();
+            //createLeftmenu();
+        }, 500);
+    </script>
+
+</body>
+
+<!-- view proof---->
+<div class="modal fade bs-example-modal-center3" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+    style="display: none;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <form action="">
+                        <div class="row">
+                            <form action="">
+
+                                <div class="col-lg-12 col-12" style="margin-bottom:20px;">
+                                    <div class="proof-view-1">
+                                        <h4 class="center-text">Add Employee</h4>
+                                    </div>
+                                </div>
+                                <div class="col-lg-12 col-12" style="margin-bottom:20px;">
+                                    <input data-parsley-type="number" type="text" class="form-control" required=""
+                                        placeholder="Employee Name">
+                                </div>
+
+                                <div class="col-lg-12 col-12" style="margin-bottom:20px;">
+                                    <input data-parsley-type="number" type="text" class="form-control" required=""
+                                        placeholder="Mobile Number">
+                                </div>
+
+                                <div class="col-lg-12 col-12" style="margin-bottom:20px;">
+                                    <div class="form-group log-status">
+                                        <select class="form-control " name="role" placeholder="select Role">
+                                            <option value="0">Select Role</option>
+                                            <option value="1">Role -1</option>
+                                            <option value="2">Role -2</option>
+                                            <option value="3">Role -3</option>
+                                        </select> <i class="ion ion-ios-arrow-down login-icon-2"></i>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-lg-10 col-12  justify-content-md-center mr-auto1">
+                                    <div class="proof-view-1">
+
+                                        <a class="btn btn-info d-grid bt-color" href="#" role="button">Add</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                </div>
+
+
+                </form>
+            </div>
+
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--end view proof -->
+
+
+<!-- Delete ---->
+<div class="modal fade bs-example-modal-center5" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+    style="display: none;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <form action="">
+                        <div class="row">
+                            <form action="">
+
+                                <div class="col-lg-12 col-12" style="margin-bottom:20px;">
+                                    <div class="proof-view-1" style="margin-bottom:20px;">
+                                        <h4 class="center-text">Are You Sure</h4>
+                                    </div>
+                                    <div class="proof-view-1" style="margin-bottom:20px;">
+
+                                        <h6 class="center-text1" style="text-align: center;">You Want Delete Employee
+                                            Completely ,
+                                            This Action Cannot Be Undone.</h6>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-10 col-12  justify-content-md-center mr-auto1">
+                                    <div class="proof-view-1" style="margin-bottom:20px;">
+                                        <a class="btn btn-light d-grid " href="#" role="button">Cancel</a>
+                                    </div>
+
+                                    <div class="proof-view-1">
+                                        <a class="btn btn-info d-grid bt-color" href="#" role="button">Remove</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                </div>
+
+
+                </form>
+            </div>
+
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--end view proof -->
+
+
+
+<!-- Delete ---->
+<div class="modal fade bs-example-modal-center4" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+    style="display: none;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <form action="">
+                        <div class="row">
+                            <form action="">
+
+                                <div class="col-lg-12 col-12" style="margin-bottom:20px;">
+                                    <div class="proof-view-1" style="margin-bottom:20px;">
+                                        <h4 class="center-text">Are You Sure Edit </h4>
+                                    </div>
+                                    <div class="proof-view-1" style="margin-bottom:20px;">
+
+                                        <h6 class="center-text1" style="text-align: center;">You Want Edit Employee
+                                            Completely ,
+                                            This Action Cannot Be Undone.</h6>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-10 col-12  justify-content-md-center mr-auto1">
+                                    <div class="proof-view-1" style="margin-bottom:20px;">
+                                        <a class="btn btn-light d-grid " href="#" role="button">Cancel</a>
+                                    </div>
+
+                                    <div class="proof-view-1">
+                                        <a class="btn btn-info d-grid bt-color" href="#" role="button">Remove</a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                </div>
+
+
+                </form>
+            </div>
+
+        </div>
+    </div><!-- /.modal-content -->
+</div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--end view proof -->
+
+</html>

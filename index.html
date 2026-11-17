@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Dozzy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap -->
+    <link href="./css/login-css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="./css/login-css/login-style.css?v=1" rel="stylesheet">
+    <link href="css/icons.min.css" rel="stylesheet">
+</head>
+
+<body
+    style="background-image:url(./images/Admin-Login.png);background-size:cover;background-repeat: no-repeat;background-attachment: fixed;">
+    <div class="pd80">
+        <div class="container">
+            <div class="row justify-content-md-center">
+                <div class="col-lg-4">
+                    <div class="head-part">
+                        <img src="./images/Tboo.png" alt="logo" class="padd20 img-fluid">
+                        <h4 class="sitecolor">Welcome To Our Website</h4>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- one---->
+
+        <div class="container" id="send_otp" style="display:block;">
+            <div class="row justify-content-md-center">
+                <div class="col-lg-4">
+                    <div class="login-form">
+                        <h5 class="text-center">Login Details</h5>
+                        <div class="form-group log-status">
+                            <input type="number" class="form-control" id="inputPhoneNumber"
+                                onkeyup="enableSubmitButton('send');" maxlength="10"
+                                placeholder="Enter Your WhatsApp Number" name='text1' required />
+                            <i class="ion ion-ios-person login-icon"></i>
+                            <!-- <span id="numberic"> </span> -->
+                        </div>
+                        <div class="form-group log-status">
+                            <!-- <span class="rd">*Required Field</span> -->
+                            <select class="form-control" id="role_types" name="role_types" placeholder="select Role"
+                                onchange="enableSubmitButton('send');">
+                                <option value="">Select Role</option>
+                                <option value="1">Role -1</option>
+                                <option value="2">Role -2</option>
+                                <option value="3">Role -3</option>
+                            </select> <i class="ion ion-ios-arrow-down login-icon-2"></i>
+                        </div>
+                        <!-- <span class="alert">Pls Enter fields </span> -->
+                        <button type="button" id="btn_top" disabled class="log-btn" onClick="do_login();">Send WhatsApp
+                            OTP</button>
+                        <br /><br />
+                        <div id="invalid_phone" style="display:none; text-align: center; color: #960f0f; padding: 10px; border: #960f0f 5px solid; border-radius: 10px;">Enter Valid Login Details..!</div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- two---->
+
+        <div class=" container" id="validate_otp" style="display:none;">
+            <div class="row justify-content-md-center">
+                <div class="col-lg-4">
+                    <div class="login-form  ">
+                        <form action="" name="form1">
+                            <h5 class="text-center">Please Check WhatsApp </h5>
+                            <h4 class="text-center" id="enteredPhoneNumberForOTP">1234567890</h4>
+                            <div class="form-group log-status">
+                                <!-- <span class="rd">*Required Field</span> -->
+                                <input type="number" onkeyup="enableSubmitButton('validate');" class="form-control"
+                                    id="inputotp" placeholder="OTP" required>
+                            </div>
+                            <span id="numberic"> </span>
+                            <span class="alert">Pls Enter OTP </span>
+                            <button type="button" class="log-btn" onClick="do_validate_otp();">Validate OTP</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- two---->
+    </div>
+
+
+</body>
+<script src="./js/login-js/jquery.js"></script>
+<script src="./js/login-js/bootstrap.bundle.min"></script>
+<script src="./js/login-js/bootstrap.min.js"></script>
+<!--custom -->
+<script>document.write('<script src="js/admin_js/config.js?v=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="js/admin_js/common.js?v=' + Date.now() + '"><\/script>');</script>
+<script>document.write('<script src="js/admin_js/login.js?v=' + Date.now() + '"><\/script>');</script>
+<script>getTbooRoles();</script>
+
+</html>

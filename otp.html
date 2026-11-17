@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Dozzy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap -->
+  <link href="./css/login-css/bootstrap.min.css" rel="stylesheet" media="screen">
+  <link href="./css/login-css/login-style.css" rel="stylesheet">
+
+</head>
+
+<body onload='document.form1.text1.focus()'
+  style="background-image:url(./images/Admin-Login.png);background-size:cover; background-repeat: no-repeat;background-attachment: fixed; ">
+  <div class="pd80">
+    <div class="container">
+      <div class="row justify-content-md-center">
+        <div class="col-lg-4">
+          <div class="head-part">
+            <img src="./images/Tboo.png" alt="logo" class="padd20 img-fluid">
+            <h4 class="sitecolor">Welcome To Our Website</h4>
+          </div>
+        </div>
+      </div>
+    </div> <!-- one---->
+
+    <div class="container">
+      <div class="row justify-content-md-center">
+        <div class="col-lg-4">
+          <div class="login-form  ">
+            <form action="" name="form1">
+              <h5 class="text-center">Please Check WhatsApp </h5>
+              <h4 class="text-center">826-457-8987</h4>
+              <div class="form-group log-status">
+                <span class="rd">*Required Field</span>
+                <input type="password" class="form-control" onclick="CheckPassword(document.form1.text1)"
+                  placeholder="OTP" id="whatsupno" required>
+              </div>
+              <span id="numberic"> </span>
+              <span class="alert">Pls Enter OTP </span>
+              <button type="button" class="log-btn">Send WhatsApp OTP</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div> <!-- two---->
+  </div>
+
+</body>
+<script src="./js/login-js/jquery.js"></script>
+<script src="./js/login-js/bootstrap.min.js"></script>
+<script src="./js/login-js/bootstrap.bundle.min.js"></script>
+
+<!--custom -->
+
+
+
+<script>
+  function CheckPassword(inputtxt) {
+    var decimal = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9])(?!.*\s).{8,15}$/;
+    if (inputtxt.value.match(decimal)) {
+      document.getElementById('numberic').innerHTML = "Correct, try another...";
+      return true;
+    }
+    else {
+      document.getElementById('numberic').innerHTML = "Wrong...OTP!";
+      return false;
+    }
+  } 
+</script>
+<script>
+  $(document).ready(function () {
+    $('.log-btn').click(function () {
+      $('.log-status').addClass('wrong-entry');
+      $('.alert').fadeIn(500);
+      setTimeout("$('.alert').fadeOut(1500);", 3000);
+    });
+    $('.form-control').keypress(function () {
+      $('.log-status').removeClass('wrong-entry');
+    });
+  });
+</script>
+
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Room Details & Approvals</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6fb;
+      color: #333;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Cards */
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Property Overview */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .meta-box label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .meta-box p {
+      font-size: 13.5px;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-approved { background: #dcfce7; color: #15803d; }
+    .badge-rejected { background: #fee2e2; color: #b91c1c; }
+    .badge-pending { background: #fef9c3; color: #a16207; }
+
+    /* Chips */
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Room Cards */
+    .room-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+
+    .room-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .room-layout {
+      display: grid;
+      grid-template-columns: 280px 240px 1fr;
+      gap: 20px;
+    }
+
+    /* Gallery */
+    .image-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .thumbnail-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .thumbnail-row img {
+      width: 50px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Forms & Pricing */
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .price-table th, .price-table td {
+      border: 1px solid #e2e8f0;
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .price-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .price-input {
+      width: 100%;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* Action Footer */
+    .action-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-update { background: #3461ff; color: #fff; }
+    .btn-approve { background: #16a34a; color: #fff; }
+    .btn-reject { background: #ef4444; color: #fff; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .loader {
+      text-align: center;
+      padding: 60px 20px;
+      color: #64748b;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="mainContainer">
+    <div class="loader">
+      <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+      <p style="margin-top: 10px;">Fetching property and room details from API...</p>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script>
+    const CONFIG = {
+      propertyId: 1981,
+      authToken: localStorage.getItem(`tboo_${localStorage.getItem('tboo_user_phone')}_token`),
+      getDetailsUrl: 'https://dev.dozzy.com/admin/room-details',
+      updateDetailsUrl: 'https://dev.dozzy.com/admin/update-room-details'
+    };
+
+    // 1. Fetch live API data
+    function fetchRoomDetails() {
+      $.ajax({
+        url: `${CONFIG.getDetailsUrl}?property_id=${CONFIG.propertyId}`,
+        method: 'GET',
+        headers: {
+          'accept': 'application/json',
+          'Authorization': CONFIG.authToken
+        },
+        success: function (response) {
+          if (response && response.results) {
+            renderUI(response.results);
+          } else {
+            $('#mainContainer').html('<div class="loader">Failed to load property information.</div>');
+          }
+        },
+        error: function (xhr, status, error) {
+          console.error("GET API Error:", error);
+          $('#mainContainer').html(`
+            <div class="loader" style="color: #ef4444;">
+              <i class="fa-solid fa-triangle-exclamation fa-2x"></i>
+              <p style="margin-top: 10px;">API Request Failed: ${xhr.status} ${xhr.statusText || error}</p>
+            </div>
+          `);
+        }
+      });
+    }
+
+    // 2. Render UI from API response
+    function renderUI(data) {
+      let html = `
+        <!-- Property Header Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>${data.property_name} (ID: ${data.property_id})</span>
+            <span class="badge ${data.is_dozzy_trusted === 'yes' ? 'badge-approved' : 'badge-pending'}">
+              Trusted: ${data.is_dozzy_trusted}
+            </span>
+          </div>
+          <div class="overview-grid">
+            <div class="meta-box">
+              <label>Location</label>
+              <p>${data.property_location}</p>
+            </div>
+            <div class="meta-box">
+              <label>Region & Area</label>
+              <p>${data.property_region} / ${data.area_name}</p>
+            </div>
+            <div class="meta-box">
+              <label>Owner Contact</label>
+              <p>${data.owner_number}</p>
+            </div>
+            <div class="meta-box">
+              <label>Watchman Contact</label>
+              <p>${data.property_watch_man_number || 'N/A'}</p>
+            </div>
+            <div class="meta-box">
+              <label>Total Rooms</label>
+              <p>${data.no_of_rooms || (data.room_details ? data.room_details.length : 0)} Units</p>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <label style="font-size:11px; font-weight:700; color:#64748b; text-transform:uppercase;">Property Amenities</label>
+            <div class="chip-container">
+              ${(data.property_amenities || []).map(a => `<span class="chip"><i class="fa-solid fa-check"></i> ${a.attribute_name}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: 16px; color: #1e293b; margin-top: 4px;">Room & Cottage Management (${data.room_details ? data.room_details.length : 0})</h3>
+      `;
+
+      // Render each Room Card
+      (data.room_details || []).forEach(room => {
+        const defaultImg = (room.room_images && room.room_images.length > 0) ? room.room_images[0].attribute_value : '';
+        const badgeClass = room.room_status === 'approved' ? 'badge-approved' : (room.room_status === 'rejected' ? 'badge-rejected' : 'badge-pending');
+
+        html += `
+          <div class="room-card" id="card-${room.room_id}">
+            <div class="room-header">
+              <div>
+                <strong style="font-size: 15px;">${room.room_name.toUpperCase()}</strong>
+                <span style="font-size: 12px; color: #64748b; margin-left: 6px;">(ID: ${room.room_id})</span>
+              </div>
+              <span class="badge ${badgeClass}" id="status-badge-${room.room_id}">${room.room_status}</span>
+            </div>
+
+            <div class="room-layout">
+              <!-- Gallery Preview -->
+              <div class="image-gallery">
+                <img id="main-view-${room.room_id}" src="${defaultImg}" class="main-img" alt="Room preview" />
+                <div class="thumbnail-row">
+                  ${(room.room_images || []).map(img => `
+                    <img src="${img.attribute_value}" onclick="$('#main-view-${room.room_id}').attr('src', '${img.attribute_value}')" alt="thumb" />
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- General Settings & Amenities -->
+              <div>
+                <div class="field-group">
+                  <label>Room Type</label>
+                  <input type="text" class="form-control" id="type-${room.room_id}" value="${room.room_type || 'Standard'}" />
+                </div>
+                <div class="field-group">
+                  <label>Room Capacity</label>
+                  <input type="number" class="form-control" id="capacity-${room.room_id}" value="${room.room_capacity || 1}" />
+                </div>
+                <div class="field-group">
+                  <label>Room Status</label>
+                  <select class="form-control" id="status-${room.room_id}">
+                    <option value="in_progress" ${room.room_status === 'in_progress' ? 'selected' : ''}>In Progress</option>
+                    <option value="approved" ${room.room_status === 'approved' ? 'selected' : ''}>Approved</option>
+                    <option value="rejected" ${room.room_status === 'rejected' ? 'selected' : ''}>Rejected</option>
+                  </select>
+                </div>
+                <label style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Amenities</label>
+                <div class="chip-container">
+                  ${(room.room_amenities || []).map(am => `
+                    <span class="chip"><i class="fa-solid fa-circle-check" style="color: #22c55e;"></i> ${am.attribute_name}</span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Price Matrix Form (PUT Payload Fields) -->
+              <div>
+                <label style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Slot Pricing Matrix</label>
+                <table class="price-table" style="margin-top: 6px;">
+                  <thead>
+                    <tr>
+                      <th>Time Slot</th>
+                      <th>Customer Price (₹)</th>
+                      <th>Owner Price (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Full Day (Weekday / Weekend)</td>
+                      <td><input type="number" class="price-input" id="weekday_price-${room.room_id}" value="${room.weekday_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekday_price-${room.room_id}" value="${room.owner_weekday_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Weekend Base</td>
+                      <td><input type="number" class="price-input" id="weekend_price-${room.room_id}" value="${room.weekend_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekend_price-${room.room_id}" value="${room.owner_weekend_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Morning Slot</td>
+                      <td><input type="number" class="price-input" id="weekday_morning_price-${room.room_id}" value="${room.weekday_morning_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekday_morning_price-${room.room_id}" value="${room.owner_weekday_morning_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Midday Slot (Weekday / Weekend)</td>
+                      <td><input type="number" class="price-input" id="weekday_midday_price-${room.room_id}" value="${room.weekday_midday_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekday_midday_price-${room.room_id}" value="${room.owner_weekday_midday_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Weekend Midday Slot</td>
+                      <td><input type="number" class="price-input" id="weekend_midday_price-${room.room_id}" value="${room.weekend_midday_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekend_midday_price-${room.room_id}" value="${room.owner_weekend_midday_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Evening Slot</td>
+                      <td><input type="number" class="price-input" id="weekday_evening_price-${room.room_id}" value="${room.weekday_evening_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekday_evening_price-${room.room_id}" value="${room.owner_weekday_evening_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Night Slot (Weekday / Weekend)</td>
+                      <td><input type="number" class="price-input" id="weekday_night_price-${room.room_id}" value="${room.weekday_night_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekday_night_price-${room.room_id}" value="${room.owner_weekday_night_price || 0}" /></td>
+                    </tr>
+                    <tr>
+                      <td>Weekend Night Slot</td>
+                      <td><input type="number" class="price-input" id="weekend_night_price-${room.room_id}" value="${room.weekend_night_price || 0}" /></td>
+                      <td><input type="number" class="price-input" id="owner_weekend_night_price-${room.room_id}" value="${room.owner_weekend_night_price || 0}" /></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- API Actions -->
+            <div class="action-bar">
+              <button class="btn btn-update" onclick="submitRoomUpdate(${room.room_id})">
+                <i class="fa-solid fa-floppy-disk"></i> Update Room Details
+              </button>
+              <button class="btn btn-reject" onclick="submitRoomUpdate(${room.room_id}, 'rejected')">
+                <i class="fa-solid fa-xmark"></i> Reject
+              </button>
+              <button class="btn btn-approve" onclick="submitRoomUpdate(${room.room_id}, 'approved')">
+                <i class="fa-solid fa-check"></i> Approve
+              </button>
+            </div>
+          </div>
+        `;
+      });
+
+      $('#mainContainer').html(html);
+    }
+
+    // 3. Update Room Details API via PUT
+    function submitRoomUpdate(roomId, explicitStatus = null) {
+      const selectedStatus = explicitStatus || $(`#status-${roomId}`).val();
+      
+      const payload = {
+        property_id: CONFIG.propertyId,
+        room_id: roomId,
+        room_type: $(`#type-${roomId}`).val(),
+        room_capacity: parseInt($(`#capacity-${roomId}`).val(), 10) || 0,
+        room_status: selectedStatus,
+        weekday_price: parseFloat($(`#weekday_price-${roomId}`).val()) || 0,
+        weekend_price: parseFloat($(`#weekend_price-${roomId}`).val()) || 0,
+        weekday_morning_price: parseFloat($(`#weekday_morning_price-${roomId}`).val()) || 0,
+        weekday_night_price: parseFloat($(`#weekday_night_price-${roomId}`).val()) || 0,
+        weekend_night_price: parseFloat($(`#weekend_night_price-${roomId}`).val()) || 0,
+        weekday_midday_price: parseFloat($(`#weekday_midday_price-${roomId}`).val()) || 0,
+        weekend_midday_price: parseFloat($(`#weekend_midday_price-${roomId}`).val()) || 0,
+        weekday_evening_price: parseFloat($(`#weekday_evening_price-${roomId}`).val()) || 0,
+        owner_weekday_price: parseFloat($(`#owner_weekday_price-${roomId}`).val()) || 0,
+        owner_weekend_price: parseFloat($(`#owner_weekend_price-${roomId}`).val()) || 0,
+        owner_weekday_morning_price: parseFloat($(`#owner_weekday_morning_price-${roomId}`).val()) || 0,
+        owner_weekday_night_price: parseFloat($(`#owner_weekday_night_price-${roomId}`).val()) || 0,
+        owner_weekend_night_price: parseFloat($(`#owner_weekend_night_price-${roomId}`).val()) || 0,
+        owner_weekday_midday_price: parseFloat($(`#owner_weekday_midday_price-${roomId}`).val()) || 0,
+        owner_weekend_midday_price: parseFloat($(`#owner_weekend_midday_price-${roomId}`).val()) || 0,
+        owner_weekday_evening_price: parseFloat($(`#owner_weekday_evening_price-${roomId}`).val()) || 0
+      };
+
+      $.ajax({
+        url: CONFIG.updateDetailsUrl,
+        method: 'PUT',
+        headers: {
+          'accept': 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': CONFIG.authToken
+        },
+        data: JSON.stringify(payload),
+        success: function (res) {
+          // Update Status UI
+          $(`#status-${roomId}`).val(selectedStatus);
+          const badge = $(`#status-badge-${roomId}`);
+          badge.text(selectedStatus);
+          badge.removeClass('badge-approved badge-rejected badge-pending');
+          badge.addClass(selectedStatus === 'approved' ? 'badge-approved' : (selectedStatus === 'rejected' ? 'badge-rejected' : 'badge-pending'));
+          
+          alert(`Room #${roomId} details successfully updated!`);
+        },
+        error: function (xhr, status, error) {
+          console.error("PUT API Error:", xhr);
+          alert(`Update failed for Room #${roomId}: ${xhr.statusText || error}`);
+        }
+      });
+    }
+
+    // Execute GET on load
+    $(document).ready(function () {
+      fetchRoomDetails();
+    });
+  </script>
+</body>
+</html>

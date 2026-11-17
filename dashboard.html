@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Dozzy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Dozzy" name="description" />
+    <meta content="Dozzy" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="images/fav.png">
+    <!-- Bootstrap Css -->
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="icon-style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+</head>
+
+
+<body data-sidebar="dark">
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" height="17">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" style="width: 100%;">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button"
+                        class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                        <i class="mdi mdi-menu" style="color: #556ee6;"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="images/users/user-4.jpg" alt="Header">
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <!-- <a class="dropdown-item" href="#"><i
+                                    class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i>
+                                Profile</a> -->
+                            <a class="dropdown-item text-danger" style="cursor: pointer;" onClick="do_logout();"><i
+                                    class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i>
+                                Logout</a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu"></div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="page-title-box">
+                                <h4>Dashboard</h4>
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item"><a href="javascript: void(0);">TBOO</a></li>
+                                    <li class="breadcrumb-item active"><a href="dashboard.html">Dashboard</a></li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="col-sm-6"> </div>
+                    </div>
+                    <!-- end page title -->
+
+
+
+                    <div class="row">
+                        <div class="col-xl-4">
+                            <div class="bg-col">
+                                <div class=" br10">
+                                    <h4 class="head-color">Farmhouse</h4>
+                                    <div class="cb">
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">Total Farmhouse - <span
+                                                        class="total_farmhouses">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">online Farmhouse - <span
+                                                        class="online_farmhouses">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt "></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">Offline Farmhouse - <span
+                                                        class="offline_farmhouses">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">Total Bookings - <span
+                                                        class="total_farmhouse_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">Upcoming Bookings - <span
+                                                        class="upcoming_farmhouse_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">Canceled Booking - <span
+                                                        class="canceled_farmhouse_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="login-upload.html">
+                                                <span class="card-title">In House - <span
+                                                        class="inhouse_farmhouse_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-xl-4">
+                            <div class="bg-col">
+                                <div class="br10">
+                                    <h4 class=" head-color">Hotels</h4>
+                                    <div class=" cb">
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Hotels - <span
+                                                        class="total_hotels">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">online Hotels - <span
+                                                        class="online_hotels">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt "></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Offline Hotels - <span
+                                                        class="offline_hotels">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Bookings - <span
+                                                        class="total_hotel_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Upcoming Hotels - <span
+                                                        class="upcoming_hotel_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Canceled Hotels - <span
+                                                        class="canceled_hotel_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">In Hotels - <span
+                                                        class="inhouse_hotel_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-xl-4">
+                            <div class="bg-col">
+                                <div class=" br10">
+                                    <h4 class=" head-color">Resorts</h4>
+                                    <div class="cb">
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Resorts Dev - <span
+                                                        class="total_resorts">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Online Resorts - <span
+                                                        class="online_resorts">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt "></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Offline Resorts - <span
+                                                        class="offline_resorts">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Bookings - <span
+                                                        class="total_resort_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Upcoming Resorts - <span
+                                                        class="upcoming_resort_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Canceled Resorts - <span
+                                                        class="canceled_resort_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">In House - <span
+                                                        class="inhouse_resort_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-xl-4">
+                            <div class="bg-col">
+                                <div class=" br10">
+                                    <h4 class=" head-color">Villa </h4>
+                                    <div class="cb">
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Villa - <span
+                                                        class="total_villas">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">online Villa - <span
+                                                        class="online_villas">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt "></span> <a href="#">
+                                                </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Offline Villa - <span
+                                                        class="offline_villas">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Bookings - <span
+                                                        class="total_villa_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Upcoming Villa - <span
+                                                        class="upcoming_villa_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Canceled Villa - <span
+                                                        class="canceled_villa_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">In Villa - <span
+                                                        class="inhouse_villa_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-xl-4">
+                            <div class="bg-col">
+                                <div class=" br10">
+                                    <h4 class=" head-color">Homestay</h4>
+                                    <div class="cb">
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Homestay - <span
+                                                        class="total_homestays">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Online Homestay - <span
+                                                        class="online_homestays">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt "></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Offline Homestay - <span
+                                                        class="offline_homestays">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Bookings - <span
+                                                        class="total_homestay_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Upcoming Homestay - <span
+                                                        class="upcoming_homestay_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Canceled Homestay - <span
+                                                        class="canceled_homestay_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">In House - <span
+                                                        class="inhouse_homestay_bookings">0</span></span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- <div class="col-xl-4">
+                            <div class="bg-col">
+                                <div class=" br10">
+                                    <h4 class=" head-color">Bus</h4>
+                                    <div class=" cb">
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Total Bus -1081</span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                                <a href="#">
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#"></a>
+                                            <span class="card-title">online Bus -789</span>
+                                            <span class="ion ion-ios-arrow-forward rt "></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Offline Bus -325</span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">total Bus -256</span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Upcoming Bus -256</span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">Canceled Bus -487</span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                        <div class="col-lg-12 dash-border">
+                                            <a href="#">
+                                                <span class="card-title">In Bus -487</span>
+                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div> -->
+                    </div>
+                    <!-- end row -->
+
+
+                </div>
+                <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            Copyright © 2025 Dozzy Services Private Limited | All Rights Reserved.
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+    <!--Morris Chart-->
+    <script src="libs/morris.js/morris.min.js"></script>
+    <script src="libs/raphael/raphael.min.js"></script>
+
+    <script src="js/pages/dashboard.init.js"></script>
+
+    <script src="js/app.js"></script>
+
+    <script src="js/admin_js/sweetalert2.all.min.js"></script>
+    <link href="js/admin_js/sweetalert2.min.css" rel="stylesheet" type="text/css">
+    <script>document.write('<script src="js/admin_js/config.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/admin_js/common.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>
+        setTimeout(function () {
+            showCompanyLogo();
+            createLeftmenu();
+            $('#dashboard').attr('style', 'background-color: #070fff;');
+            getApplicationCount();
+        }, 500);
+    </script>
+</body>
+
+</html>

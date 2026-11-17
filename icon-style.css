@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'icomoon';
+  src:  url('./web-fonts/icomoon.eot?iz9fib');
+  src:  url('./web-fonts/icomoon.eot?iz9fib#iefix') format('embedded-opentype'),
+    url('./web-fonts/icomoon.ttf?iz9fib') format('truetype'),
+    url('./web-fonts/icomoon.woff?iz9fib') format('woff'),
+    url('./web-fonts/icomoon.svg?iz9fib#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'icomoon';
+  src:  url('./web-fonts/web-font-2/icomoon.eot?mmy11e');
+  src:  url('./web-fonts/web-font-2/icomoon.eot?mmy11e#iefix') format('embedded-opentype'),
+    url('./web-fonts/web-font-2/icomoon.ttf?mmy11e') format('truetype'),
+    url('./web-fonts/web-font-2/icomoon.woff?mmy11e') format('woff'),
+    url('./web-fonts/web-font-2/icomoon.svg?mmy11e#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-fluent-mdl2_blocked-site-solid-12:before {
+  content: "\e903";
+}
+.icon-fluent-mdl2_reminder-time:before {
+  content: "\e904";
+}
+.icon-Frame-3:before {
+  content: "\e905";
+}
+.icon-Frame-4:before {
+  content: "\e906";
+}
+.icon-Group-1171276206:before {
+  content: "\e907";
+}
+.icon-ic_sharp-house:before {
+  content: "\e908";
+}
+.icon-iconamoon_profile-circle-fill:before {
+  content: "\e909";
+}
+.icon-ldldl__copy_copy-removebg-preview:before {
+  content: "\e90a";
+}
+.icon-material-symbols_train:before {
+  content: "\e90b";
+}
+.icon-material-symbols-light_partner-exchange:before {
+  content: "\e90c";
+}
+.icon-mdi_flight:before {
+  content: "\e90d";
+}
+.icon-mingcute_hotel-line:before {
+  content: "\e90e";
+}
+.icon-ph_users-fill:before {
+  content: "\e90f";
+}
+.icon-uiw_logout:before {
+  content: "\e910";
+}
+.icon-pencil:before {
+  content: "\e911";
+}
+.icon-booking:before {
+  content: "\e900";
+}
+.icon-resorts:before {
+  content: "\e910";
+}

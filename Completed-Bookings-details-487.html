@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Dozzy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Dozzy" name="description" />
+    <meta content="Dozzy" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="images/fav.png">
+
+    <!-- Bootstrap Css -->
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="icon-style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+
+    <!-- DataTables -->
+    <link href="libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Responsive datatable examples -->
+    <link href="libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+</head>
+
+
+<body data-sidebar="dark">
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" height="17">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" style="width: 100%;">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button"
+                        class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                        <i class="mdi mdi-menu" style="color: #556ee6;"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="images/users/user-4.jpg" alt="Header">
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <!-- <a class="dropdown-item" href="#"><i
+                                    class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i>
+                                Profile</a> -->
+                            <a class="dropdown-item text-danger" onClick="javascript: do_logout();"
+                                style="cursor: pointer;"><i
+                                    class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i>
+                                Logout</a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li>
+                            <a href="dashboard.html" class="waves-effect">
+                                <i class="icon-Frame-3"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                <i class="icon-Frame-4"></i>
+                                <span>Farmhouse</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="login-upload.html">Login But Not Uploaded</a></li>
+                                <li><a href="pending-approvals.html">Pending Approvals</a></li>
+                                <li><a href="farmhouse_status.html">All Farmhouses</a></li>
+                                <!-- <li><a href="Total-farmhouses.html">Total Farmhouse -1081</a></li> -->
+                                <li><a href="online_farmhouses.html">Online Farmhouses</a></li>
+                                <li><a href="offline_farmhouses.html">Offline Farmhouses</a></li>
+                                <!-- <li><a href="Total-bookings-256.html">total booking -256</a></li> -->
+                                <li><a href="blocked_more_than_day.html">Blocked Morethan a Day</a></li>
+                                <li><a href="farmhouses_bookings.html">FarmHouse Bookings</a></li>
+                                <li><a href="not_vacated_properties.html">Not Vacated Properties</a></li>
+                                <!-- <li><a href="upcoming-bookings-256.html">Upcoming Bookings -256</a></li>
+                                <li><a href="cancel-bookings-487.html">Canceled Booking -487</a></li>
+                                <li><a href="In-house-Bookings-487.html">In House -487</a></li>
+                                <li><a href="Completed-Bookings-487.html">Completed Bookings -487</a></li>-->
+                                <!-- <li><a href="employee_logins.html">Employee Logins </a></li>
+                                <li><a href="Blocked-More-Than-1Day.html">Blocked More Than lday </a></li> -->
+                                <li><a href="pending_documents.html">Documents Pending </a></li>
+                            </ul>
+                        </li>
+
+
+                        <!-- <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-mingcute_hotel-line"></i>
+                                                                                <span>Hotels</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Hotels -1</a></li>
+                                                                                <li><a href="#">Hotels -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-resorts"></i>
+                                                                                <span>Resorts</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Resorts -1</a></li>
+                                                                                <li><a href="#">Resorts-2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-Group-1171276206"></i>
+                                                                                <span>VIlla</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Villa -1</a></li>
+                                                                                <li><a href="#">Villa -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="calendar.html" class=" waves-effect">
+                                                                                <i class="icon-ic_sharp-house"></i>
+                                                                                <span>House </span>
+                                                                            </a>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-mdi_flight"></i>
+                                                                                <span>Flights</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Flights -1</a></li>
+                                                                                <li><a href="#">Flights -2</a></li>
+                                                                                <li><a href="#">Flights -3</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-material-symbols_train"></i>
+                                                                                <span> Train </span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Train -1</a></li>
+                                                                                <li><a href="#">Train -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-ldldl__copy_copy-removebg-preview"></i>
+                                                                                <span> LDC </span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">LDC -1</a></li>
+                                                                                <li><a href="#">LDC -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-booking"></i>
+                                                                                <span>Bookings </span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Bookings -1</a></li>
+                                                                                <li><a href="#">Bookings-2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-ph_users-fill"></i>
+                                                                                <span>Users</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="true">
+                                                                                <li><a href="#">Users -1</a></li>
+                                                                                <li><a href="#">Users -2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-material-symbols-light_partner-exchange"></i>
+                                                                                <span>Partners</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="true">
+                                                                                <li><a href="#">Partners-1</a></li>
+                                                                                <li><a href="#">Partners-2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="#" class=" waves-effect">
+                                                                                <i class="icon-fluent-mdl2_blocked-site-solid-12"></i>
+                                                                                <span>Blocked</span>
+                                                                            </a>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="calendar.html" class=" waves-effect">
+                                                                                <i class="icon-fluent-mdl2_reminder-time"></i>
+                                                                                <span>Reminder</span>
+                                                                            </a>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="calendar.html" class=" waves-effect">
+                                                                                <i class="icon-iconamoon_profile-circle-fill"></i>
+                                                                                <span>Profile</span>
+                                                                            </a>
+                                                                        </li> -->
+
+                        <li>
+                            <a onClick="javascript: do_logout();" style="cursor: pointer;" class=" waves-effect">
+                                <i class="ion ion-md-log-out"></i>
+                                <span>Logout </span>
+                            </a>
+                        </li>
+
+
+                    </ul>
+                </div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class=" br10">
+                                <h4 class="heading-part">Completed Bookings 487 Details</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="reject-back">
+                                <div class="">
+                                    <h3 class="heading-part" style="padding:10px 7px;font-size:16px;margin:0px;"><a
+                                            href="Completed-Bookings-487.html"><i class="ion ion-md-arrow-back"></i>
+                                            Farmhouse (27 May 12am - 3pm) <i class="ion ion-ios-star"
+                                                style="color:#fef500;"></i> New </a></h3>
+                                </div>
+                            </div>
+                            <div class="reject-back">
+                                <div class="row">
+                                    <div class="col-xl-3 col-lg-3">
+                                        <div class="pending-i">
+
+                                            <div id="carouselExampleControls" class="carousel slide"
+                                                data-bs-ride="carousel">
+                                                <div class="carousel-inner" role="listbox" style="padding:0px;">
+                                                    <div class="carousel-item">
+                                                        <img class=" img-fluid" src="images/room.jpg" alt="First slide">
+                                                    </div>
+                                                    <div class="carousel-item">
+                                                        <img class=" img-fluid" src="images/pool.jpg"
+                                                            alt="Second slide">
+                                                    </div>
+                                                    <div class="carousel-item active">
+                                                        <img class=" img-fluid" src="images/gym.jpg" alt="Third slide">
+                                                    </div>
+                                                </div>
+                                                <a class="carousel-control-prev" href="#carouselExampleControls"
+                                                    role="button" data-bs-slide="prev">
+                                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                                    <span class="sr-only">Previous</span>
+                                                </a>
+                                                <a class="carousel-control-next" href="#carouselExampleControls"
+                                                    role="button" data-bs-slide="next">
+                                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                                    <span class="sr-only">Next</span>
+                                                </a>
+                                            </div>
+
+
+
+                                            <div class="row">
+                                                <div class="col-lg-12 col-12 ">
+                                                    <span class="image-title"> Pool Room</span>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading">Amenities</h6>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-sm-6 col-6">
+                                                            <ul class="house-list">
+                                                                <li>3 TV’s</li>
+                                                                <li>2 Geyser’s</li>
+                                                                <li>3 AC’s</li>
+                                                                <li>Bonfire</li>
+                                                            </ul>
+                                                        </div>
+                                                        <div class="col-lg-6 col-sm-6 col-6">
+                                                            <ul class="house-list">
+                                                                <li><strong>Games</strong></li>
+                                                                <li>Chess</li>
+                                                                <li>Carroma</li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <a href="" data-bs-toggle="modal"
+                                                        data-bs-target=".bs-example-modal-sm">
+                                                        <div class="row mr7">
+                                                            <div class="col-lg-11 col-sm-11 col-11 padd6">
+                                                                <span class="image-title"> View Proofs</span>
+                                                            </div>
+                                                            <div class="col-lg-1 col-sm-1 col-1  padd6">
+                                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <div class="row mr7">
+                                                        <div class="col-lg-12 col-sm-11 col-11 padd6">
+                                                            <span class="image-title"> Farmhouse Sq. Yards:
+                                                                124646489</span>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+
+                                    <div class="col-lg-3">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading">Farmhouse Location</h6>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <p class="house-address"> Royal Residency,
+                                                        IIP Hills, hind Enclave,
+                                                        Hitech City, Hyderabad, Telangana 500081
+                                                        <br /> Phione : 99999911221
+                                                    </p>
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading">Owner Profile</h6>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details pb-10">
+
+                                                    <div class="row">
+                                                        <div class="col-lg-7 col-sm-7 col-8">
+                                                            <div class="row " style="padding:7px 2px;">
+                                                                <div class="col-lg-2 col-sm-2 col-2">
+                                                                    <img src="images/users/user-5.jpg" alt=""
+                                                                        class="avatar-md-2 rounded-circle ">
+                                                                </div>
+                                                                <div class="col-lg-10 col-sm-10 col-10"
+                                                                    style="padding-right: 0px;">
+                                                                    <div class="image-title before-view"><strong
+                                                                            style="padding-left:5px;">Monkey D
+                                                                            Luffy</strong></div>
+                                                                    <!-- <div class="image-title">987654321 <i class="ion ion-md-copy icp"></i></div> -->
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-5 col-sm-5 col-4">
+                                                            <div class="row">
+                                                                <div class="col-lg-12 col-md-12 col-12">
+                                                                    <span class="image-title mrp mr5">View More</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <!-- 
+
+                                                    <img src="images/users/user-5.jpg" alt="" class="avatar-md-1 rounded-circle ">
+                                                  <span><strong>Monkey D Luffy</strong></span> -->
+                                                    <p class="image-title mr5">Partner Number : 9876543124</p>
+                                                    <p class="image-title mr5">Alternative Number : 9876543124</p>
+                                                    <p class="image-title mr5">Watchmen Number : 9876543124</p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <a href="" data-bs-toggle="modal"
+                                                        data-bs-target=".bs-example-modal-center3">
+                                                        <div class="row mr7">
+                                                            <div class="col-lg-11 col-sm-11 col-11 padd6">
+                                                                <span class="image-title"> Bank Details</span>
+                                                            </div>
+                                                            <div class="col-lg-1 col-sm-1 col-1  padd6">
+                                                                <span class="ion ion-ios-arrow-forward rt"></span>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading">Approved By</h6>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <div class="row">
+                                                        <div class="col-lg-10 col-sm-10 col-10">
+                                                            <div class="row " style="padding:7px 2px;">
+                                                                <div class="col-lg-2 col-sm-2 col-2">
+                                                                    <img src="images/users/user-5.jpg" alt=""
+                                                                        class="avatar-md-2 rounded-circle ">
+                                                                </div>
+                                                                <div class="col-lg-10 col-sm-10 col-10">
+                                                                    <div class="image-title before-view"><strong>R. Rama
+                                                                            Krishna</strong></div>
+                                                                    <div class="image-title">987654321 <i
+                                                                            class="ion ion-md-copy icp"></i></div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-2 col-sm-2 col-2">
+                                                            <div class="row">
+                                                                <div class="col-lg-12 col-md-12 col-12">
+                                                                    <span class="image-title mrp mr5">Online</span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading">Customer Details</h6>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details">
+                                                    <div class="row">
+                                                        <div class="col-lg-12 col-sm-12 col-12">
+                                                            <div class="image-title" style="line-height:30px;">Number :
+                                                                9876543215</div>
+                                                        </div>
+
+                                                        <div class="col-lg-12 col-sm-12 col-12">
+                                                            <div class="image-title" style="line-height:30px;">Documents
+                                                                : </div>
+                                                        </div>
+                                                        <div class="col-lg-12 col-sm-12 col-12">
+                                                            <div class="image-title" style="line-height:30px;">
+                                                                7894562331266</div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-lg-9">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading">Bookings</h6>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details" style="padding:20px;">
+                                                    <table id="datatable"
+                                                        class="table table-striped table-bordered dt-responsive nowrap"
+                                                        style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Booking Details</th>
+                                                                <th>Customer Details</th>
+                                                                <th>Customer Paid</th>
+                                                                <th>Owner Earnings</th>
+                                                                <th>Dozzy Earnings</th>
+                                                                <th>Reviews</th>
+                                                                <th>Amount Status</th>
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>
+                                                                    <p>Check - In : 11am,24may</p>
+                                                                    <p>Check - Out : 11am,26may</p>
+                                                                    <p>Duration : 1 day</p>
+                                                                    <p>Id : 1245578</p>
+                                                                </td>
+                                                                <td>
+                                                                    <p>Name : Naruto Uzumaki</p>
+                                                                    <p>Number : 9876543215</p>
+                                                                    <p>People : 2A</p>
+                                                                </td>
+                                                                <td>₹10000</td>
+                                                                <td>₹7000</td>
+                                                                <td>₹3000</td>
+                                                                <td>View Reviews</td>
+                                                                <td>
+                                                                    <p>Transferred Successfully</p>
+                                                                    <p>Transaction Id :1245788</p>
+                                                                    <p>Time : 10: 11 am, 24may</p>
+                                                                </td>
+                                                            </tr>
+
+
+                                                        </tbody>
+                                                    </table>
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div> <!-- container-fluid -->
+
+            </div>
+            <!-- End Page-content -->
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            Copyright © 2025 Dozzy Services Private Limited | All Rights Reserved.
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+    <!--Morris Chart-->
+    <script src="libs/morris.js/morris.min.js"></script>
+    <script src="libs/raphael/raphael.min.js"></script>
+
+    <script src="js/pages/dashboard.init.js"></script>
+
+    <script src="libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+
+    <!-- Responsive examples -->
+    <script src="libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="js/pages/datatables.init.js"></script>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+<!-- view proof---->
+<div class="modal fade bs-example-modal-center3" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+    style="display: none;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <form action="">
+                        <div class="row">
+
+
+                            <div class="col-lg-12 col-12" style="margin:20px 0px;">
+                                <div class="proof-view-1">
+                                    <h4 class="center-text">Bank Details</h4>
+                                    <h6 class="center-text1">Holder Name :Monkey D Luffy</h6>
+                                    <h6 class="center-text1">Account Number : 123654789123</h6>
+                                    <h6 class="center-text1">Bank Name : One Piece Bank</h6>
+                                    <h6 class="center-text1">IFC Code : UBI123654k121</h6>
+
+                                </div>
+                            </div>
+
+                            <div class="col-lg-10 col-12  justify-content-md-center mr-auto1">
+                                <div class="proof-view-1">
+
+                                    <a class="btn btn-info d-grid bt-color" href="#" role="button">Save</a>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                    </form>
+                </div>
+
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--end view proof -->
+
+
+<!-- Bank view ---->
+
+
+
+<div class="modal fade bs-example-modal-sm" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+    style="display: none;">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="container">
+                    <form action="">
+                        <div class="row">
+
+
+                            <div class="col-lg-12 col-12" style="margin:20px 0px;">
+                                <div class="proof-view-1">
+                                    <h4>Aadhaar Card</h4>
+                                    <img src="images/addhaar.png" class="img-fluid">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-10 col-12  justify-content-md-center mr-auto1">
+                                <div class="proof-view-1">
+
+                                    <a class="btn btn-info d-grid bt-color" href="#" role="button">Save</a>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+                    </form>
+                </div>
+
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!--end view proof -->
+
+</html>

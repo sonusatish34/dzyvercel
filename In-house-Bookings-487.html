@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Dozzy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Dozzy" name="description" />
+    <meta content="Dozzy" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="images/fav.png">
+
+    <!-- Bootstrap Css -->
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="icon-style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+</head>
+
+
+<body data-sidebar="dark">
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" height="17">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" style="width: 100%;">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button"
+                        class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                        <i class="mdi mdi-menu" style="color: #556ee6;"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="images/users/user-4.jpg" alt="Header">
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <!-- <a class="dropdown-item" href="#"><i
+                                    class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i>
+                                Profile</a> -->
+                            <a class="dropdown-item text-danger" onClick="javascript: do_logout();"
+                                style="cursor: pointer;"><i
+                                    class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i>
+                                Logout</a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu">
+                    <!-- Left Menu Start -->
+                    <ul class="metismenu list-unstyled" id="side-menu">
+                        <li>
+                            <a href="dashboard.html" class="waves-effect">
+                                <i class="icon-Frame-3"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                <i class="icon-Frame-4"></i>
+                                <span>Farmhouse</span>
+                            </a>
+                            <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="login-upload.html">Login But Not Uploaded</a></li>
+                                <li><a href="pending-approvals.html">Pending Approvals</a></li>
+                                <li><a href="farmhouse_status.html">All Farmhouses</a></li>
+                                <!-- <li><a href="Total-farmhouses.html">Total Farmhouse -1081</a></li> -->
+                                <li><a href="online_farmhouses.html">Online Farmhouses</a></li>
+                                <li><a href="offline_farmhouses.html">Offline Farmhouses</a></li>
+                                <!-- <li><a href="Total-bookings-256.html">total booking -256</a></li> -->
+                                <li><a href="farmhouses_bookings.html">FarmHouse Bookings</a></li>
+                                <li><a href="not_vacated_properties.html">Not Vacated Properties</a></li>
+                                <!-- <li><a href="upcoming-bookings-256.html">Upcoming Bookings -256</a></li>
+                                <li><a href="cancel-bookings-487.html">Canceled Booking -487</a></li>
+                                <li><a href="In-house-Bookings-487.html">In House -487</a></li>
+                                <li><a href="Completed-Bookings-487.html">Completed Bookings -487</a></li>-->
+                                <!-- <li><a href="employee_logins.html">Employee Logins </a></li>
+                                <li><a href="Blocked-More-Than-1Day.html">Blocked More Than lday </a></li> -->
+                                <li><a href="pending_documents.html">Documents Pending </a></li>
+                            </ul>
+                        </li>
+
+
+                        <!-- <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-mingcute_hotel-line"></i>
+                                                                                <span>Hotels</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Hotels -1</a></li>
+                                                                                <li><a href="#">Hotels -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-resorts"></i>
+                                                                                <span>Resorts</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Resorts -1</a></li>
+                                                                                <li><a href="#">Resorts-2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-Group-1171276206"></i>
+                                                                                <span>VIlla</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Villa -1</a></li>
+                                                                                <li><a href="#">Villa -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="calendar.html" class=" waves-effect">
+                                                                                <i class="icon-ic_sharp-house"></i>
+                                                                                <span>House </span>
+                                                                            </a>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-mdi_flight"></i>
+                                                                                <span>Flights</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Flights -1</a></li>
+                                                                                <li><a href="#">Flights -2</a></li>
+                                                                                <li><a href="#">Flights -3</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-material-symbols_train"></i>
+                                                                                <span> Train </span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Train -1</a></li>
+                                                                                <li><a href="#">Train -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-ldldl__copy_copy-removebg-preview"></i>
+                                                                                <span> LDC </span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">LDC -1</a></li>
+                                                                                <li><a href="#">LDC -2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-booking"></i>
+                                                                                <span>Bookings </span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="false">
+                                                                                <li><a href="#">Bookings -1</a></li>
+                                                                                <li><a href="#">Bookings-2</a></li>
+                                                
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-ph_users-fill"></i>
+                                                                                <span>Users</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="true">
+                                                                                <li><a href="#">Users -1</a></li>
+                                                                                <li><a href="#">Users -2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="javascript: void(0);" class="has-arrow waves-effect">
+                                                                                <i class="icon-material-symbols-light_partner-exchange"></i>
+                                                                                <span>Partners</span>
+                                                                            </a>
+                                                                            <ul class="sub-menu" aria-expanded="true">
+                                                                                <li><a href="#">Partners-1</a></li>
+                                                                                <li><a href="#">Partners-2</a></li>
+                                                                            </ul>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="#" class=" waves-effect">
+                                                                                <i class="icon-fluent-mdl2_blocked-site-solid-12"></i>
+                                                                                <span>Blocked</span>
+                                                                            </a>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="calendar.html" class=" waves-effect">
+                                                                                <i class="icon-fluent-mdl2_reminder-time"></i>
+                                                                                <span>Reminder</span>
+                                                                            </a>
+                                                                        </li>
+                                                
+                                                                        <li>
+                                                                            <a href="calendar.html" class=" waves-effect">
+                                                                                <i class="icon-iconamoon_profile-circle-fill"></i>
+                                                                                <span>Profile</span>
+                                                                            </a>
+                                                                        </li> -->
+
+                        <li>
+                            <a onClick="javascript: do_logout();" style="cursor: pointer;" class=" waves-effect">
+                                <i class="ion ion-md-log-out"></i>
+                                <span>Logout </span>
+                            </a>
+                        </li>
+
+
+                    </ul>
+                </div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+
+                    <!-- start page title -->
+                    <div class="row">
+
+                        <div class="col-sm-12 col-md-12">
+                            <form class="app-search  d-lg-block" style="margin:14px 0px;">
+                                <div class="position-relative">
+                                    <input type="text" class="form-control"
+                                        placeholder="Search By Mobile Number / Booking Id" style="color:#fff;">
+                                    <span class="fa fa-search"></span>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- end page title -->
+
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class=" br10">
+                                <h4 class="heading-part">In House Booking 487</h4>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-xl-9 col-lg-9  col-sm-9 col-12">
+                                        <!-- Nav Pro-invest -->
+                                        <ul class="nav nav-Pro-invest nav-Pro-invest-custom" role="tablist">
+                                            <li class="nav-item mrr20" role="presentation">
+                                                <a class="nav-link padtb10 active" data-bs-toggle="tab" href="#home1"
+                                                    role="tab" aria-selected="false" tabindex="-1">
+                                                    <span class="d-sm-block tb-view">South India</span>
+                                                </a>
+                                            </li>
+                                            <li class="nav-item mrr20" role="presentation">
+                                                <a class="nav-link padtb10 " data-bs-toggle="tab" href="#profile1"
+                                                    role="tab" aria-selected="true">
+                                                    <span class="d-sm-block tb-view">North India</span>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+
+                                    </div>
+                                    <div class="col-xl-3 col-lg-3  col-sm-3 col-12">
+                                        <!-- <p class="Total-Offline"> Total Offline Farmhouses : 321 </p> -->
+                                    </div>
+                                </div>
+
+
+
+                                <!-- Tab panes -->
+                                <div class="tab-content">
+                                    <div class="tab-pane p-323 active" id="home1" role="tabpanel">
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse">
+                                                <ul class="reject-formhouse-list">
+                                                    <li><a href="">Hyderbad</a></li>
+                                                    <li><a href="">Bengaluru</a></li>
+                                                    <li><a href="">Goa</a></li>
+                                                    <li><a href="">Vijawada</a></li>
+                                                    <li><a href="">Rajahmundry</a></li>
+                                                    <li><a href="">Chennai</a></li>
+
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom ">4
+                                                                                    Days</span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom">
+                                                                                </span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom">4
+                                                                                    Days</span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom">4
+                                                                                    Days</span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                    <div class="tab-pane p-323  show" id="profile1" role="tabpanel">
+
+                                        <div class="col-lg-12">
+                                            <div class="reject-formhouse">
+                                                <ul class="reject-formhouse-list">
+                                                    <li><a href="">Hyderbad</a></li>
+                                                    <li><a href="">Bengaluru</a></li>
+                                                    <li><a href="">Goa</a></li>
+                                                    <li><a href="">Vijawada</a></li>
+                                                    <li><a href="">Rajahmundry</a></li>
+                                                    <li><a href="">Chennai</a></li>
+                                                    <li><a href="">Guntur</a></li>
+
+                                                </ul>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom"> 4
+                                                                                    Days</span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom">4
+                                                                                    Days</span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-xl-12">
+                                            <div class="reject-formhouse-1">
+                                                <a href="In-house-bookings-details-487.html">
+                                                    <div class="reject-space">
+                                                        <div class="row">
+                                                            <div class="col-xl-2 col-lg-2 col-4">
+                                                                <img src="images/room.jpg" alt="image"
+                                                                    class="total-img img-fluid">
+                                                            </div>
+                                                            <div class="col-xl-10 col-lg-10 col-8">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8 col-lg-8 col-12 paddlefttop">
+                                                                        <h5><strong>Farmhouse 2654</strong></h5>
+                                                                        <p>Siddipet</p>
+                                                                        <p>Partner Number : 9876543216</p>
+                                                                        <p>Watchmen Number : 9876543216</p>
+                                                                    </div>
+                                                                    <div class="col-xl-4 col-lg-4 col-12 paddlefttop">
+                                                                        <div class="reject-list2">
+                                                                            <p>12pm, 20may <span class="space-bottom">4
+                                                                                    Days</span> 1pm, 24may</p>
+                                                                            <p>Assigned To : 987896541226</p>
+
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+
+                                                </a>
+                                            </div>
+                                        </div>
+
+
+
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div> <!-- container-fluid -->
+            </div>
+            <!-- End Page-content -->
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            Copyright © 2025 Dozzy Services Private Limited | All Rights Reserved.
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+    <!--Morris Chart-->
+    <script src="libs/morris.js/morris.min.js"></script>
+    <script src="libs/raphael/raphael.min.js"></script>
+
+    <script src="js/pages/dashboard.init.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+<style>
+
+</style>
+
+</html>

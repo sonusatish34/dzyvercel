@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+    <title>Dozzy - Property Booking Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Dozzy" name="description" />
+    <meta content="Dozzy" name="author" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="images/fav.png">
+
+    <!-- Bootstrap Css -->
+    <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+    <link href="icon-style.css" rel="stylesheet">
+    <link href="css/custom.css" rel="stylesheet">
+
+    <!-- DataTables -->
+    <link href="libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+    <link href="libs/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css" rel="stylesheet" type="text/css" />
+
+    <!-- Responsive datatable examples -->
+    <link href="libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css" rel="stylesheet"
+        type="text/css" />
+
+</head>
+
+
+<body data-sidebar="dark">
+    <!-- Begin page -->
+    <div id="layout-wrapper">
+
+        <header id="page-topbar">
+            <div class="navbar-header">
+                <div class="d-flex">
+                    <!-- LOGO -->
+                    <div class="navbar-brand-box">
+                        <a href="index.html" class="logo logo-dark">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" height="17">
+                            </span>
+                        </a>
+
+                        <a href="index.html" class="logo logo-light">
+                            <span class="logo-sm">
+                                <img src="images/logo-sm.png" alt="" height="22">
+                            </span>
+                            <span class="logo-lg">
+                                <img src="images/logo-light.png" alt="" style="width: 100%;">
+                            </span>
+                        </a>
+                    </div>
+
+                    <button type="button"
+                        class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+                        <i class="mdi mdi-menu" style="color: #556ee6;"></i>
+                    </button>
+                </div>
+
+                <div class="d-flex">
+
+                    <div class="dropdown d-inline-block">
+                        <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+                            data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="rounded-circle header-profile-user" src="images/users/user-4.jpg" alt="Header">
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <!-- item-->
+                            <!-- <a class="dropdown-item" href="#"><i
+                                            class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i>
+                                        Profile</a> -->
+                            <a class="dropdown-item text-danger" onClick="javascript: do_logout();"
+                                style="cursor: pointer;"><i
+                                    class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i>
+                                Logout</a>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </header>
+        <!-- ========== Left Sidebar Start ========== -->
+        <div class="vertical-menu">
+
+            <div data-simplebar class="h-100">
+
+                <!--- Sidemenu -->
+                <div id="sidebar-menu"></div>
+                <!-- Sidebar -->
+            </div>
+        </div>
+        <!-- Left Sidebar End -->
+
+
+
+        <!-- ============================================================== -->
+        <!-- Start right Content here -->
+        <!-- ============================================================== -->
+        <div class="main-content">
+            <div class="page-content">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class=" br10">
+                                <h4 class="heading-part">Booking Details of BK-<span id="bkdetails_id">0</span></h4>
+                                <div
+                                    style="text-align: center; height: 30px; color: white; font-size: 15px; font-weight: bold; background-color: #647cf5;">
+                                    Booking Status:
+                                    <span id="bkdetails_booking_status" style="color: white;
+  text-shadow: 1px 1px 2px black, 0 0 25px blue, 0 0 5px darkblue;"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="reject-back" style="background-color: #bdc4e4;">
+                                <div class="">
+                                    <h3 class="heading-part" style="padding:10px 7px;font-size:16px;margin:0px;">
+                                        <b>👉&nbsp;<span id="bkdetails_fh_name">Farmhouse (27 May 12am - 3pm)</span></b>
+                                        Farmhouse has booking from <b><span
+                                                id="bkdetails_fh_booking_start_date">0</span>
+                                            To <span id="bkdetails_fh_booking_end_date">0</span></b>
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="reject-back">
+                                <div class="row">
+                                    <div class="col-lg-6">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading"><b>FarmHouse Details</b></h6>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details" style="padding: 5px;">
+                                                    <p class="image-title mr5">Partner Number : <span
+                                                            id="bkdetails_partner_number">0</span></p>
+                                                    <p class="image-title mr5">Alternative Number : <span
+                                                            id="bkdetails_alternate_number">0</span></p>
+                                                    <p class="image-title mr5">Watchmen Number : <span
+                                                            id="bkdetails_watchman_number">0</span></p>
+                                                    <p class="house-address">Address: <span
+                                                            id="bk_details_fh_location"></span></p>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-lg-6">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h6 class="img-heading"><b>Customer Details</b></h6>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details" style="padding: 5px;">
+                                                    <div class="row">
+                                                        <div class="col-lg-12 col-sm-12 col-12">
+                                                            <div class="image-title mr5">Name:
+                                                                <strong><span id="customer_name"></span></strong>
+                                                            </div>
+                                                            <div class="image-title mr5">Phone: <span
+                                                                    id="customer_phone"></span> </div>
+                                                            <div class="image-title mr5">Alternate Number: <span
+                                                                    id="customer_alternate_phone"></span> </div>
+                                                            <div class="image-title mr5">Adhaar Number: <span
+                                                                    id="aadhar_number"></span> </div>
+                                                            <div class="image-title mr5">DOB: <span
+                                                                    id="aadhar_api_returned_dob"></span> </div>
+                                                            <div class="image-title mr5">Address: <span
+                                                                    id="customer_address"></span> </div>
+                                                            <br />
+                                                            <div class="image-title mr5" style="text-align:center;">
+                                                                <span style="padding: 5px;"
+                                                                    id="customer_profile_photo"></span>
+
+                                                                <span style="padding: 5px;"
+                                                                    id="customer_aadhaar_front"></span>
+
+                                                                <span style="padding: 5px;"
+                                                                    id="customer_aadhaar_back"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <!-- <hr style="border: 2px solid #0c00ff;"> -->
+                                    <div class="col-lg-6">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-6 col-6">
+                                                <h3 class="img-heading"
+                                                    style="padding:10px 7px;font-size:16px;margin:0px;font-weight: bold;">
+                                                    Payment Details
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-6 col-xs-6">
+                                                <div class="col-lg-12">
+                                                    <table class="table">
+                                                        <tr>
+                                                            <td>Booking Price</td>
+                                                            <td>₹ <span id="booking_price">0</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Surge Price</td>
+                                                            <td>+ ₹ <span id="booking_surge_price">0</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Cleaning Amount</td>
+                                                            <td>+ ₹ <span id="cleaning_amount">0</span></td>
+                                                        </tr>
+                                                        <!-- <tr>
+                                                                    <td>Convenience Fee</td>
+                                                                    <td>₹ <span id="convenience_fee">0</span></td>
+                                                                </tr> -->
+                                                        <tr>
+                                                            <td>Modify Fee</td>
+                                                            <td>+ ₹ <span id="modify_booking_fee">0</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Add-On's Amount</td>
+                                                            <td>+ ₹ <span id="booking_addons_amount">0</span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr style="font-weight: bold;">
+                                                            <td>Total Amount</td>
+                                                            <td>₹ <span id="booking_sum_amount">0</span></td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Discount Applied</td>
+                                                            <td> - ₹ <span id="discount_applied">0</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>New User Discount </td>
+                                                            <td> - ₹ <span id="new_user_discount_applied">0</span></td>
+                                                        </tr>
+                                                        
+                                                        <tr>
+                                                            <td>Wallet Points Used</td>
+                                                            <td> - ₹ <span id="cashback_used">0</span></td>
+                                                        </tr>
+                                                        <tr style="font-weight: bold;">
+                                                            <td>Total Amount</td>
+                                                            <td>₹ <span id="booking_sum_amount_1">0</span></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Amount Paid</td>
+                                                            <td> - ₹ <span id="booking_amount_paid">0</span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr style="font-weight: bold;">
+                                                            <td>Remaining Amount</td>
+                                                            <td>₹ <span id="booking_remaining_amount">0</span>
+                                                            </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Offline Amount Paid </td>
+                                                            <td> ₹ <span id="offline_amount_paid">0</span>
+                                                                (<span id="offline_amount_level">0</span>)
+                                                                <br />
+                                                                <span id="offline_reason">
+                                                                    <b>Reason: </b><span
+                                                                        id="offline_amount_reason">N/A</span>
+                                                                </span>
+                                                                <br />
+                                                                <span id="offline_reason_image">
+                                                                    <b>Image: </b><span id="offline_amount_image"
+                                                                        N/A></span>
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Razopay Id: </td>
+                                                            <td><span id="razorpay_order_id">0</span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-sm-6 col-6">
+                                                <h3 class="img-heading"
+                                                    style="padding:10px 7px;font-size:16px;margin:0px;font-weight: bold;">
+                                                    Booking Addons
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-6 col-xs-6">
+                                                <div class="col-lg-12">
+                                                    <table class="table table-striped table-bordered dt-responsive nowrap">
+                                                        <tr>
+                                                            <th style="width: 20%">Name</th>
+                                                            <th style="width: 20%">Amount</th>
+                                                            <th style="width: 20%">Razorpay Order Id</th>
+                                                        </tr>
+                                                        <tbody id="booking_addons">
+
+                                                        </tbody>
+
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr style="border: 2px solid #0c00ff;">
+
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-lg-6 col-sm-6 col-6">
+                                                <h3 class="img-heading"
+                                                    style="padding:10px 7px;font-size:16px;margin:0px;font-weight: bold;">
+                                                    Payment Details
+                                                </h3>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-6 col-xs-6">
+                                                <div class="col-lg-12">
+                                                    <table class="table table-striped table-bordered dt-responsive nowrap">
+                                                        <thead style="text-align: center;">
+                                                            <th>Booking Id</th>
+                                                            <th>Amount Paid</th>
+                                                            <th>Razorpay Id</th>
+                                                            <th>Screenshot</th>
+                                                            <th>Offline Amt Paid</th>
+                                                            <th>Offline Amt Level</th>
+                                                        </thead>
+                                                        <tbody id="booking_payment_details">
+                                                            
+                                                        </tbody>
+
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <hr style="border: 2px solid #0c00ff;">
+
+                                    <div class="col-lg-12">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <h3 class="img-heading"
+                                                    style="padding:10px 7px;font-size:16px;margin:0px;font-weight: bold;">
+                                                    Guest Adhaars
+                                                </h3>
+                                            </div>
+                                            <div class="image-title" id="booking_guest_aadhaars">
+                                                <span style="padding: 5px;" id="customer_profile_photo"></span>
+
+                                                <span style="padding: 5px;" id="customer_aadhaar_front"></span>
+
+                                                <span style="padding: 5px;" id="customer_aadhaar_back"></span>
+                                            </div>
+                                        </div>
+                                        <hr style="border: 2px solid #0c00ff;">
+                                        <div class="row">
+                                            <div class="col-lg-12 col-sm-12 col-12">
+                                                <h3 class="img-heading"
+                                                    style="padding:10px 7px;font-size:16px;margin:0px;font-weight: bold;">
+                                                    Extensions
+                                                </h3>
+                                            </div>
+                                            <div class="col-lg-12 col-sm-12 col-xs-12">
+                                                <div class="house-details" style="padding:20px;">
+                                                    <table id="datatable1"
+                                                        class="table table-striped table-bordered dt-responsive nowrap"
+                                                        style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                                                        <thead>
+                                                            <tr>
+                                                                <th style="width: 5px;">S.No</th>
+                                                                <th>Start Date</th>
+                                                                <th>End Date</th>
+                                                                <th> Hours</th>
+                                                                <th>Amount</th>
+                                                                <th>Owner Ext Amount</th>
+                                                                <th>Status</th>
+
+                                                            </tr>
+                                                        </thead>
+
+                                                        <tbody id="extension_details">
+                                                        </tbody>
+                                                    </table>
+
+
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr style="border: 2px solid #0c00ff;">
+                                        <div class="row">
+                                            <div class="col-xl-12">
+                                                <div class=" br10">
+                                                    <h4 class="heading-part">Booking Activities</h4>
+                                                    <span id="bkdetails_booking_activities"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div> <!-- container-fluid -->
+
+            </div>
+            <!-- End Page-content -->
+
+            <footer class="footer">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            Copyright © 2025 Dozzy Services Private Limited | All Rights Reserved.
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+        <!-- end main content-->
+
+    </div>
+    <!-- END layout-wrapper -->
+
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="libs/jquery/jquery.min.js"></script>
+    <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="libs/metismenu/metisMenu.min.js"></script>
+    <script src="libs/simplebar/simplebar.min.js"></script>
+    <script src="libs/node-waves/waves.min.js"></script>
+    <script src="libs/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+    <!--Morris Chart-->
+    <script src="libs/morris.js/morris.min.js"></script>
+    <script src="libs/raphael/raphael.min.js"></script>
+
+    <script src="js/pages/dashboard.init.js"></script>
+
+    <script src="libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <!-- Buttons examples -->
+    <script src="libs/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="libs/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+
+    <!-- Responsive examples -->
+    <script src="libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <!-- Datatable init js -->
+    <script src="js/pages/datatables.init.js"></script>
+
+
+    <script src="js/app.js"></script>
+    <script src="js/admin_js/sweetalert2.all.min.js"></script>
+    <link href="js/admin_js/sweetalert2.min.css" rel="stylesheet" type="text/css">
+
+    <script>document.write('<script src="js/admin_js/config.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/admin_js/common.js?v=' + Date.now() + '"><\/script>');</script>
+    <script>document.write('<script src="js/admin_js/farm_houses.js?v=' + Date.now() + '"><\/script>');</script>
+
+</body>
+
+</html>
