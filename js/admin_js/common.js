@@ -342,25 +342,6 @@ function createLeftmenu() {
                         <li>\
                             <a href="javascript: void(0);" class="has-arrow waves-effect">\
                                 <i class="icon-Frame-4"></i>\
-                                <span>Cottages</span>\
-                            </a>\
-                            <ul class="sub-menu" aria-expanded="false">\
-                                <li id="cottages_by_status"><a href="cottages_by_status.html">Cottages By Status</a></li>\
-                                <li id="pending_documents_cottages"><a href="pending_documents_cottages.html">Documents Pending </a></li>\
-                            </ul>\
-                        </li>\
-                        <li>\
-                            <a href="javascript: void(0);" class="has-arrow waves-effect">\
-                                <i class="icon-Frame-4"></i>\
-                                <span>Hotels</span>\
-                            </a>\
-                            <ul class="sub-menu" aria-expanded="false">\
-                                <li id="hotels_by_status"><a href="hotels_by_status.html">Hotels By Status</a></li>\
-                            </ul>\
-                        </li>\
-                        <li>\
-                            <a href="javascript: void(0);" class="has-arrow waves-effect">\
-                                <i class="icon-Frame-4"></i>\
                                 <span>Owner Passbooks</span>\
                             </a>\
                             <ul class="sub-menu" aria-expanded="false">\
