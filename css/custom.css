@@ -457,11 +457,41 @@ p {
     margin: 0 0.5em;
     width: calc(100% / 2);
   }
+  .card_room {
+    margin: 0 0.5em;
+    width: 100%;
+    padding: 10px;
+  }
 
   .image-wrapper {
     /* height: 20vw; */
     margin: 0 auto;
   }
+}
+
+.room-image-carousel,
+.room-images-empty {
+  height: 150px;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background-color: #f8f9fa;
+}
+
+.room-image-carousel .carousel-inner,
+.room-image-carousel .carousel-item {
+  height: 100%;
+  padding: 0;
+}
+
+.room-image-slide {
+  height: 150px;
+  object-fit: cover;
+}
+
+.room-images-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 @media screen and (max-width: 576px) {

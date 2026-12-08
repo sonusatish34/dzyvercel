@@ -319,23 +319,14 @@ function createLeftmenu() {
                                 <li id="pending_documents"><a href="pending_documents.html">Documents Pending </a></li>\
                             </ul>\
                         </li>\
-                        <li>\
-                            <a href="javascript: void(0);" class="has-arrow waves-effect">\
-                                <i class="icon-Frame-4"></i>\
-                                <span>Cottages</span>\
-                            </a>\
-                            <ul class="sub-menu" aria-expanded="false">\
-                                <li id="cottages_by_status"><a href="cottages_by_status.html">Cottages By Status</a></li>\
-                                <li id="pending_documents_cottages"><a href="pending_documents_cottages.html">Documents Pending </a></li>\
-                            </ul>\
-                        </li>\
-                        <li>\
+                         <li>\
                             <a href="javascript: void(0);" class="has-arrow waves-effect">\
                                 <i class="icon-Frame-4"></i>\
                                 <span>Villas</span>\
                             </a>\
                             <ul class="sub-menu" aria-expanded="false">\
                                 <li id="villas_by_status"><a href="villas_by_status.html">Villas By Status</a></li>\
+                                <li id="pending-villa-approvals"><a href="pending-villa-approvals.html">Villas Approvals</a></li>\
                             </ul>\
                         </li>\
                         <li>\
@@ -345,6 +336,17 @@ function createLeftmenu() {
                             </a>\
                             <ul class="sub-menu" aria-expanded="false">\
                                 <li id="resorts_by_status"><a href="resorts_by_status.html">Resorts By Status</a></li>\
+                                <li id="pending-resorts-approvals"><a href="pending-resorts-approvals.html">Resorts Approval</a></li>\
+                            </ul>\
+                        </li>\
+                        <li>\
+                            <a href="javascript: void(0);" class="has-arrow waves-effect">\
+                                <i class="icon-Frame-4"></i>\
+                                <span>Cottages</span>\
+                            </a>\
+                            <ul class="sub-menu" aria-expanded="false">\
+                                <li id="cottages_by_status"><a href="cottages_by_status.html">Cottages By Status</a></li>\
+                                <li id="pending_documents_cottages"><a href="pending_documents_cottages.html">Documents Pending </a></li>\
                             </ul>\
                         </li>\
                         <li>\

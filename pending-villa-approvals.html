@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8" />
+  <title>Dozzy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta content="Dozzy" name="description" />
+  <meta content="Dozzy" name="author" />
+  <!-- App favicon -->
+  <link rel="shortcut icon" href="images/fav.png">
+
+  <!-- Bootstrap Css -->
+  <link href="css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+  <!-- Icons Css -->
+  <link href="css/icons.min.css" rel="stylesheet" type="text/css" />
+  <!-- App Css-->
+  <link href="css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+  <link href="libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css" rel="stylesheet" type="text/css">
+  <link href="icon-style.css" rel="stylesheet">
+  <link href="css/custom.css?v=1.0" rel="stylesheet">
+  <style>
+    .villa-approval-page {
+      --villa-accent: #586fe5;
+      --villa-ink: #262a35;
+      --villa-muted: #727887;
+      --villa-border: #e8eaf0;
+    }
+
+    .villa-approval-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+      margin: 0 0 24px;
+    }
+
+    .villa-approval-search {
+      position: relative;
+      width: min(100%, 560px);
+    }
+
+    .villa-approval-search i {
+      color: #566078;
+      left: 16px;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .villa-approval-search input {
+      background: #eef0ff;
+      border: 0 !important;
+      border-radius: 24px;
+      height: 42px;
+      padding: 8px 18px 8px 42px;
+    }
+
+    .villa-approval-body .carousel-item img {
+      border-radius: 9px !important;
+      height: 190px !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .villa-approval-body .carousel-item .image-title {
+      color: var(--villa-muted) !important;
+      display: inline-block;
+      font-size: 11px;
+      margin: 6px 0;
+    }
+
+    .villa-approval-body .carousel-item .btn {
+      font-size: 11px;
+      padding: 5px 9px;
+    }
+
+    .villa-approval-body .villa-panel .form-control {
+      border-color: #e2e5eb;
+      border-radius: 5px;
+      height: 34px;
+    }
+
+    .villa-approval-heading {
+      align-items: flex-end;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .villa-approval-heading h4 {
+      color: var(--villa-ink);
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .villa-approval-tabs {
+      border-bottom: 1px solid var(--villa-border);
+      display: flex;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .villa-approval-tabs a {
+      border-bottom: 2px solid transparent;
+      color: var(--villa-muted);
+      display: inline-block;
+      padding: 0 0 9px;
+      text-decoration: none;
+    }
+
+    .villa-approval-tabs a.active {
+      border-color: var(--villa-accent);
+      color: var(--villa-ink);
+      font-weight: 600;
+    }
+
+    .villa-approval-page .accordion-item {
+      border: 1px solid var(--villa-border);
+      border-radius: 10px !important;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .villa-approval-page .accordion-button {
+      color: var(--villa-ink);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 16px 18px;
+    }
+
+    .villa-approval-page .accordion-button:not(.collapsed) {
+      background: #fff;
+      box-shadow: none;
+      color: var(--villa-ink);
+    }
+
+    .villa-approval-page .villa-approval-body {
+      background: #f5f6f9;
+      padding: 16px;
+    }
+
+    .villa-approval-page .villa-panel {
+      background: #fff;
+      border: 1px solid #f0f1f5;
+      border-radius: 9px;
+      height: 100%;
+      padding: 12px;
+    }
+
+    .villa-approval-page .villa-panel-title {
+      color: var(--villa-muted);
+      font-size: 12px;
+      font-weight: 600;
+      margin: 0 0 9px;
+    }
+
+    .villa-approval-page .villa-panel p {
+      color: #4f5563;
+      font-size: 12px;
+      margin: 0 0 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .villa-approval-page .villa-panel .house-list {
+      list-style: none;
+      margin: 0;
+    }
+
+    .villa-approval-page .villa-panel .house-list li {
+      color: #4f5563;
+      font-size: 12px;
+      padding: 3px 0;
+    }
+
+    .villa-approval-page .villa-benefits-row {
+      margin-bottom: 16px;
+    }
+
+    .villa-approval-page .villa-benefits-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .villa-approval-page .villa-benefit-chip {
+      align-items: center;
+      background: #f5f6f9;
+      border: 1px solid var(--villa-border);
+      border-radius: 20px;
+      color: #4f5563;
+      display: inline-flex;
+      font-size: 12px;
+      gap: 8px;
+      padding: 6px 12px;
+    }
+
+    .villa-approval-page .villa-benefit-chip strong {
+      color: var(--villa-accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .villa-approval-page .villa-carousel-image {
+      border-radius: 9px;
+      height: 190px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .villa-approval-page .villa-price-panel {
+      min-height: 100%;
+    }
+
+    .villa-approval-page .villa-price-panel .form-control,
+    .villa-approval-page .villa-addon-panel .form-control {
+      font-size: 12px;
+      min-width: 62px;
+      padding: 5px 7px;
+    }
+
+    .villa-approval-page .villa-price-row .form-control {
+      width: 100% !important;
+    }
+
+    .villa-approval-page .villa-price-row {
+      align-items: center;
+      display: grid;
+      gap: 6px;
+      grid-template-columns: minmax(64px, 1fr) minmax(68px, 1fr) minmax(64px, 1fr) minmax(68px, 1fr);
+      margin-bottom: 8px;
+    }
+
+    .villa-approval-page .villa-price-row span,
+    .villa-approval-page .villa-addon-panel td:first-child {
+      color: var(--villa-muted);
+      font-size: 10px;
+    }
+
+    .villa-approval-page .villa-approval-actions {
+      align-items: center;
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 16px;
+    }
+
+    .villa-approval-page .villa-approval-actions .btn {
+      min-width: 150px;
+    }
+
+    @media (max-width: 767.98px) {
+      .villa-approval-toolbar {
+        margin-bottom: 18px;
+      }
+
+      .villa-approval-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .villa-approval-page .villa-approval-body {
+        padding: 10px;
+      }
+
+      .villa-approval-page .villa-carousel-image {
+        height: 220px;
+      }
+
+      .villa-approval-page .villa-price-row {
+        grid-template-columns: minmax(55px, 1fr) minmax(65px, 1fr);
+      }
+    }
+  </style>
+</head>
+
+
+<body data-sidebar="dark">
+  <!-- Begin page -->
+  <div id="layout-wrapper">
+
+    <header id="page-topbar">
+      <div class="navbar-header">
+        <div class="d-flex">
+          <!-- LOGO -->
+          <div class="navbar-brand-box">
+            <a href="index.html" class="logo logo-dark">
+              <span class="logo-sm">
+                <img src="images/logo-sm.png" alt="" height="22">
+              </span>
+              <span class="logo-lg">
+                <img src="images/logo-light.png" alt="" height="17">
+              </span>
+            </a>
+
+            <a href="index.html" class="logo logo-light">
+              <span class="logo-sm">
+                <img src="images/logo-sm.png" alt="" height="22">
+              </span>
+              <span class="logo-lg">
+                <img src="images/logo-light.png" alt="" style="width: 100%;">
+              </span>
+            </a>
+          </div>
+
+          <button type="button" class="btn btn-sm px-3 font-size-24 header-item waves-effect vertical-menu-btn">
+            <i class="mdi mdi-menu" style="color: #556ee6;"></i>
+          </button>
+        </div>
+
+        <div class="d-flex">
+
+          <div class="dropdown d-inline-block">
+            <button type="button" class="btn header-item waves-effect" id="page-header-user-dropdown"
+              data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <img class="rounded-circle header-profile-user" src="images/users/user-4.jpg" alt="Header">
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+              <!-- item-->
+              <a class="dropdown-item" href="#"><i
+                  class="mdi mdi-account-circle font-size-17 text-muted align-middle me-1"></i>
+                Profile</a>
+              <a class="dropdown-item text-danger" href="#"><i
+                  class="mdi mdi-power font-size-17 text-muted align-middle me-1 text-danger"></i>
+                Logout</a>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </header>
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="vertical-menu">
+
+      <div data-simplebar class="h-100">
+
+        <!--- Sidemenu -->
+        <div id="sidebar-menu"></div>
+        <!-- Sidebar -->
+      </div>
+    </div>
+    <!-- Left Sidebar End -->
+
+
+
+    <!-- ============================================================== -->
+    <!-- Start right Content here -->
+    <!-- ============================================================== -->
+    <div class="main-content">
+      <div class="page-content">
+        <div class="container-fluid villa-approval-page">
+          <div class="villa-approval-toolbar">
+            <div class="villa-approval-search">
+              <i class="mdi mdi-magnify" aria-hidden="true"></i>
+              <input type="text" id="search_value" name="search_value" class="form-control"
+                placeholder="Search by villa name"
+                onkeyup="searchByFarmHouseName('pending_approvals_for_approval_team');">
+            </div>
+          </div>
+
+          <div class="villa-approval-heading">
+            <h4>Pending Approvals</h4>
+          </div>
+          <div class="villa-approval-tabs" role="tablist" aria-label="Villa approval views">
+            <a class="active" href="pending-villa-approvals.html" aria-current="page">In Review</a>
+            <!-- <a href="villas_status.html">All Villas</a> -->
+          </div>
+
+          <div class="tab-content">
+            <div class="tab-pane active" id="home1" role="tabpanel">
+              <div class="col-lg-12">
+                <div class="accordion" id="pending_approvals_for_admin" style="display: none;"></div>
+                <div class="accordion" id="pending_approvals_for_approval_team" style="display: none;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- container-fluid -->
+      </div>
+      <!-- End Page-content -->
+
+      <footer class="footer">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-12">
+              Copyright © 2026 Dozzy Services Private Limited | All Rights Reserved.
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- end main content-->
+
+  </div>
+  <!-- END layout-wrapper -->
+
+
+  <!-- Right bar overlay-->
+  <div class="rightbar-overlay"></div>
+
+  <!-- JAVASCRIPT -->
+  <script src="libs/jquery/jquery.min.js"></script>
+  <script src="libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="libs/metismenu/metisMenu.min.js"></script>
+  <script src="libs/simplebar/simplebar.min.js"></script>
+  <script src="libs/node-waves/waves.min.js"></script>
+  <script src="libs/jquery-sparkline/jquery.sparkline.min.js"></script>
+
+  <!--Morris Chart-->
+  <script src="libs/morris.js/morris.min.js"></script>
+  <script src="libs/raphael/raphael.min.js"></script>
+
+  <script src="js/pages/dashboard.init.js"></script>
+  <script src="libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js"></script>
+  <!-- <script src="js/pages/form-advanced.init.js"></script> -->
+
+  <script src="js/app.js"></script>
+
+  <script src="js/admin_js/sweetalert2.all.min.js"></script>
+  <link href="js/admin_js/sweetalert2.min.css" rel="stylesheet" type="text/css">
+
+  <script>document.write('<script src="js/admin_js/config.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="js/admin_js/common.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="js/admin_js/villas.js?v=' + Date.now() + '"><\/script>');</script>
+  <script>
+    setTimeout(function () {
+      showCompanyLogo();
+      createLeftmenu();
+      var pendingVillaItem = $('#pending_documents_villas');
+      var villasSubmenu = pendingVillaItem.closest('ul');
+      var villasMenuItem = villasSubmenu.closest('li');
+
+      pendingVillaItem
+        .attr('style', 'background-color: #070fff;--bs-sidebar-dark-menu-item-active-color: #ffffff;')
+        .addClass('mm-active')
+        .children('a').addClass('active');
+      villasSubmenu.addClass('mm-show').attr('aria-expanded', 'true');
+      villasMenuItem.addClass('mm-active').children('a.has-arrow').addClass('mm-active').attr('aria-expanded', 'true');
+    }, 500);
+  </script>
+
+</body>
+
+<!-- rejected-->
+<!--Rejected --->
+<div class="modal fade bs-example-modal-center" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+  style="display: none;">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <!-- <h2 class="modal-title mt-0" style="text-align: center;">Rejected</h2> -->
+
+              <from action="">
+                <div class="col-lg-12 col-12">
+                  <div class="mb-3">
+                    <label class="form-label" for="">Rejected By</label>
+                    <input type="text" class="form-control" id="" placeholder="">
+                  </div>
+                </div>
+
+                <div class="col-lg-12 col-12">
+                  <div class="mb-3">
+                    <label class="form-label">Rason For Blocking</label>
+                    <div>
+                      <textarea required="" class="form-control" placeholder="Type here" rows="15"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-10 col-12 justify-content-md-center mr-auto1">
+                  <div class="proof-view-1">
+                    <a class="btn btn-info d-grid mx-auto bt-color" href="#" role="button">Save</a>
+                    <p class="reject-para">*If You Not Given Details You Can Block Property</p>
+                  </div>
+                </div>
+              </from>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!-- end rejected--->
+
+
+<!--Approve -->
+<div class="modal fade bs-example-modal-center1" tabindex="-1" aria-labelledby="mySmallModalLabel" aria-hidden="true"
+  style="display: none;" id="property_success_sweetalert">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-12">
+              <h2 class="modal-title mt-0" style="text-align: center;"> Approved Successfully</h2>
+              <div class="proof-view-1">
+                <img src="images/success.gif" class="img-fluid  mx-auto d-block" alt="image">
+              </div>
+            </div>
+            <div class="col-lg-10 justify-content-md-center mr-auto1">
+              <div class="proof-view-1">
+                <a class="btn btn-info d-grid bt-color" href="#" role="button">Save</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+<!-- end-->
+
+<!--edit -->
+<div class="modal fade bs-example-modal-center3" tabindex="-1" aria-labelledby="mySmallModalLabel"
+  style="display: none;" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h5 class="modal-title mt-0">Center modal</h5> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form action="">
+          <div class="container ">
+            <div class="row mrbr">
+              <div class="col-lg-6 col-sm-6 col-12">
+                <div class="Amenities-1">
+                  <h2>Amenities</h2>
+                  <div class="row">
+                    <div class="col-lg-5 col-5">TV’s :</div>
+                    <div class="col-lg-7 col-7">
+                      <div class="mb-3">
+                        <div class="form-group">
+                          <input id="demo2" type="text" value="0" name="demo2" class="input-border  form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-lg-5 col-5">Geyser’s :</div>
+                    <div class="col-lg-7 col-7">
+                      <div class="mb-3">
+                        <div class="form-group">
+
+                          <input id="demo3" type="text" value="0" name="demo3" class="input-border  form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-lg-5 col-5">AC’s :</div>
+                    <div class="col-lg-7 col-7">
+                      <div class="mb-3">
+                        <div class="form-group">
+                          <input id="demo4" type="text" value="0" name="demo4" class="input-border  form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-lg-5 col-5">Bonfire :</div>
+                    <div class="col-lg-7 col-7">
+                      <div class="mb-3">
+                        <div class="form-group">
+                          <input id="demo5" type="text" value="0" name="demo5" class="input-border  form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 col-sm-6 col-12">
+
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div id="websiteUrlWrapper">
+                      <div class="form-group mb-0">
+                        <h2> Add Details</h2>
+                        <!-- <label for="websiteUrl">Amenities Details</label> -->
+                      </div>
+                      <div class="form-row form-group">
+                        <div class="row">
+                          <div class="col-lg-7 col-7">
+                            <div class="mb-3">
+                              <label class="form-label">Amenities Type</label>
+                              <input type="text" class="form-control" id="websiteUrl" name="website_url[]" value="">
+                            </div>
+                          </div>
+                          <div class="col-lg-3 col-3">
+                            <div class="mb-3">
+                              <label class="form-label">No of</label>
+                              <input type="text" class="form-control" id="websiteUrlType" name="website_type[]"
+                                value="">
+
+                            </div>
+                          </div>
+                          <div class="col-lg-2 col-2">
+                            <div class="mb-3">
+                              <label class="form-label"></label>
+                              <button type="button" name="remove" class="btn btn-danger remove poremove"><i
+                                  class="ion ion-md-trash"></i></button>
+                            </div>
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-12 justify-content-md-center mr-auto1">
+                    <div class="proof-view-1">
+                      <button type="button" name="add" class="btn btn-info d-grid bt-color add mb-3" style="width:100%">
+                        Add </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <!-- one--->
+
+            <div class="row mrbr">
+              <div class="col-lg-6 col-sm-6 col-12">
+                <div class="Games-1">
+                  <h2>Games</h2>
+                  <div class="row">
+                    <div class="col-lg-12 col-12">Chess</div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-lg-12 col-12">Caroms</div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 col-sm-6 col-12">
+
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div id="websiteUrlWrapper1">
+                      <div class="form-group mb-0">
+                        <h2> Add Details</h2>
+                      </div>
+                      <div class="form-row form-group">
+                        <div class="row">
+                          <div class="col-lg-10 col-10">
+                            <div class="mb-3">
+                              <label class="form-label">Game Type</label>
+                              <input type="text" class="form-control" id="websiteUrl" name="website_url[]" value="">
+                            </div>
+                          </div>
+                          <div class="col-lg-2 col-2">
+                            <div class="mb-3">
+                              <label class="form-label"></label>
+                              <button type="button" name="remove" class="btn btn-danger remove1 poremove"><i
+                                  class="ion ion-md-trash"></i></button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-lg-12 justify-content-md-center mr-auto1">
+                    <div class="proof-view-1">
+                      <button type="button" name="add1" class="btn btn-info d-grid bt-color add1 mb-3"
+                        style="width:100%"> Add </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div> <!--tow -->
+            <div class="row">
+              <div class="col-lg-7 justify-content-md-center mr-auto1">
+                <div class="proof-view-1">
+                  <a class="btn btn-info d-grid bt-color" href="#" role="button">Save</a>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </form>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- end-->
+
+<script>
+  $("input[name='demo2']").TouchSpin({
+    min: -1000000000,
+    max: 1000000000,
+    stepinterval: 50,
+    maxboostedstep: 10000000,
+    // prefix: '$'
+  });
+
+  $("input[name='demo3']").TouchSpin({
+    min: -1000000000,
+    max: 1000000000,
+    stepinterval: 50,
+    maxboostedstep: 10000000,
+    // prefix: '$'
+  });
+
+  $("input[name='demo4']").TouchSpin({
+    min: -1000000000,
+    max: 1000000000,
+    stepinterval: 50,
+    maxboostedstep: 10000000,
+    // prefix: '$'
+  });
+
+  $("input[name='demo5']").TouchSpin({
+    min: -1000000000,
+    max: 1000000000,
+    stepinterval: 50,
+    maxboostedstep: 10000000,
+    // prefix: '$'
+  });
+
+
+</script>
+<!-- HTML  -->
+
+<script>
+  $(document).on('click', '.add', function () {
+    var html = ' <div class="form-row form-group">';
+    html += ' <div class="row">';
+    html += ' <div class="col-lg-7 col-7">';
+    html += '  <div class="mb-3">';
+    html += '<label class="form-label">Amenities  Type</label>';
+    html += '  <input type="text" class="form-control" id="websiteUrl" name="website_url[]" value="">';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="col-lg-3 col-3">';
+    html += ' <div class="mb-3">';
+    html += '<label class="form-label">No of</label>';
+    html += '<input type="text" class="form-control" id="websiteUrlType" name="website_type[]"  value="">';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="col-lg-2 col-2">';
+    html += '<div class="mb-3">';
+    html += '<label class="form-label"></label>';
+    html += '<button type="button" name="remove" class="btn btn-danger remove poremove"><i class="ion ion-md-trash"></i></button>';
+    html += ' </div>';
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+    $('#websiteUrlWrapper').append(html);
+  });
+
+  $(document).on('click', '.remove', function () {
+    $(this).closest('.form-group').remove();
+  });
+</script>
+
+<script>
+  $(document).on('click', '.add1', function () {
+    var html = ' <div class="form-row form-group">';
+    html += ' <div class="row">';
+    html += ' <div class="col-lg-10 col-10">';
+    html += '  <div class="mb-3">';
+    html += '<label class="form-label">Game Type</label>';
+    html += '  <input type="text" class="form-control" id="websiteUrl" name="website_url[]" value="">';
+    html += '</div>';
+    html += '</div>';
+    html += '<div class="col-lg-2 col-2">';
+    html += '<div class="mb-3">';
+    html += '<label class="form-label"></label>';
+    html += '<button type="button" name="remove" class="btn btn-danger remove1 poremove"><i class="ion ion-md-trash"></i></button>';
+    html += ' </div>';
+    html += '</div>';
+    html += '</div>';
+    html += '</div>';
+    // html += '</div>';
+    $('#websiteUrlWrapper1').append(html);
+  });
+
+  $(document).on('click', '.remove1', function () {
+    $(this).closest('.form-group').remove();
+  });
+</script>
+
+</html>
