@@ -637,7 +637,7 @@ function renderRooms(propertyId, rooms) {
                                     <input type="number" class="form-control form-control-sm" id="r_wkend_${rid}" min="0" step="any" value="${escAttr(prices.weekend_price ?? 0)}" required>
                                 </div>
                             </div>
-                            ${hourlyPrices.length ? `<div class="d-flex flex-wrap gap-2 mt-2">${hourlyPrices.map(([label, price]) => `<span class="room-info-line mb-0">${esc(label)}: ${esc(price)}</span>`).join('')}</div>` : ''}
+                            
                         </div>
                     </div>
                 </div>
