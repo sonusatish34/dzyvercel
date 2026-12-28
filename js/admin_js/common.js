@@ -329,6 +329,16 @@ function createLeftmenu() {
                                 <li id="pending-villa-approvals"><a href="pending-villa-approvals.html">Villas Approvals</a></li>\
                             </ul>\
                         </li>\
+                         <li>\
+                            <a href="javascript: void(0);" class="has-arrow waves-effect">\
+                                <i class="icon-Frame-4"></i>\
+                                <span>Home stays</span>\
+                            </a>\
+                            <ul class="sub-menu" aria-expanded="false">\
+                                <li id="homestays_by_status"><a href="villas_by_status.html">Home stays By Status</a></li>\
+                                <li id="pending-homestays-approvals"><a href="pending-villa-approvals.html">Home stays Approvals</a></li>\
+                            </ul>\
+                        </li>\
                         <li>\
                             <a href="javascript: void(0);" class="has-arrow waves-effect">\
                                 <i class="icon-Frame-4"></i>\

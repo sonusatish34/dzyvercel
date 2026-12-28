@@ -359,8 +359,8 @@
             <div class="villa-approval-search">
               <i class="mdi mdi-magnify" aria-hidden="true"></i>
               <input type="text" id="search_value" name="search_value" class="form-control"
-                placeholder="Search by villa name"
-                onkeyup="searchByFarmHouseName('pending_approvals_for_approval_team');">
+                placeholder="Search by villa name or Dozzy ID"
+                onkeyup="searchVillaApprovalsByName();">
             </div>
           </div>
 
@@ -432,7 +432,12 @@
     setTimeout(function () {
       showCompanyLogo();
       createLeftmenu();
-      var pendingVillaItem = $('#pending_documents_villas');
+      var $sideMenu = $('#side-menu');
+      $sideMenu.find('.active, .mm-active').removeClass('active mm-active');
+      $sideMenu.find('.mm-show').removeClass('mm-show').attr('aria-expanded', 'false');
+      $sideMenu.find('a.has-arrow').attr('aria-expanded', 'false');
+
+      var pendingVillaItem = $('#pending-villa-approvals');
       var villasSubmenu = pendingVillaItem.closest('ul');
       var villasMenuItem = villasSubmenu.closest('li');
 

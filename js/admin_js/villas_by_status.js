@@ -58,13 +58,38 @@ function apiRequest({ method = 'GET', path, data, btn, onSuccess, onError, onCom
 $(document).ready(function () {
     checkUserValidation();
     createLeftmenu();
-    $('#cottages_by_status').attr('style', 'background-color: #070fff; --bs-sidebar-dark-menu-item-active-color: #ffffff;');
+    $('#villas_by_status').attr('style', 'background-color: #070fff; --bs-sidebar-dark-menu-item-active-color: #ffffff;');
 
     const currentPage = location.pathname.split('/').pop();
-    $(`#side-menu a[href="${currentPage}"]`).addClass('active')
-        .parents('ul').addClass('mm-show').end()
-        .parents('li').addClass('mm-active')
-        .children('a.has-arrow').addClass('mm-active');
+    const $sideMenu = $('#side-menu');
+    $sideMenu.find('.active, .mm-active').removeClass('active mm-active');
+    $sideMenu.find('.mm-show').removeClass('mm-show').attr('aria-expanded', 'false');
+    $sideMenu.find('a.has-arrow').attr('aria-expanded', 'false');
+
+    if (currentPage === 'villas_by_status.html') {
+        const $activeLink = $sideMenu.find('#villas_by_status > a');
+        const $villasSubmenu = $activeLink.closest('ul.sub-menu');
+        const $villasMenu = $villasSubmenu.closest('li');
+
+        $activeLink.addClass('active');
+        $villasSubmenu.addClass('mm-show').attr('aria-expanded', 'true');
+        $activeLink.closest('li').addClass('mm-active');
+        $villasMenu.addClass('mm-active')
+            .children('a.has-arrow').addClass('mm-active').attr('aria-expanded', 'true');
+    }
+    else if(currentPage === 'pending-villa-approvals.html')
+        // pending-villa-approvals
+    {
+        const $activeLink = $sideMenu.find('#pending-villa-approvals > a');
+        const $villasSubmenu = $activeLink.closest('ul.sub-menu');
+        const $villasMenu = $villasSubmenu.closest('li');
+
+        $activeLink.addClass('active');
+        $villasSubmenu.addClass('mm-show').attr('aria-expanded', 'true');
+        $activeLink.closest('li').addClass('mm-active');
+        $villasMenu.addClass('mm-active')
+            .children('a.has-arrow').addClass('mm-active').attr('aria-expanded', 'true');
+    }
 
     $('#all_regions, #selected_property_status').on('change', getPropertiesByStatus);
     $('#search_value').on('input', filterDisplayedProperties);
