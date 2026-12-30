@@ -867,7 +867,7 @@ $(document).ready(function () {
         dataType: 'json',
         crossDomain: true,
         contentType: 'application/json',
-        url: APP_URL + '/admin/pending-approvals?status=in_progress&program_id=5&approval_user_id=' + approval_user_id,
+        url: APP_URL + '/admin/pending-approvals?status=in_progress&program_id=3&approval_user_id=' + approval_user_id,
         data: {},
         success: function (response) {
 
